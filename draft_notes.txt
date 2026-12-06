@@ -1,0 +1,1083 @@
+https://dortania.github.io/OpenCore-Install-Guide/config.plist/comet-lake.html
+
+
+
+
+
+
+
+
+ACPI
+
+Add
+
+SSDT-PLUG
+SSDT-EC-USBX
+SSDT-AWAC
+SSDT-RHUB
+
+
+
+
+
+Booter
+
+Quirks
+
+DevirtualiseMmio	YES	
+EnableWriteUnprotector	NO	
+ProtectUefiServices	YES	
+RebuildAppleMemoryMap	YES	
+ResizeAppleGpuBars	-1
+    If your firmware supports increasing GPU Bar sizes (ie Resizable BAR Support), set this to 0
+    Проверить включена ли поддержка Resizable BAR в BIOS и если включена, сменить -1 на 0
+SetupVirtualMap	NO
+    Необходимость в этой особенности обусловлена ​​сбоями при ранней загрузке.
+    Если загрузка будет стопортится в начале - поставить YES, но обычно это не нужно на материнках Z490 или новее
+    !!! Так и есть на моей Z690 с SetupVirtualMap false - запуск зависает в начале, но с SetupVirtualMap true - все нормально запускается
+SyncRuntimePermissions	YES
+    Необходимость в этой особенности обусловлена ​​сбоями при ранней загрузке.
+
+
+
+
+
+
+
+DeviceProperties
+
+Add
+
+PciRoot(0x0)/Pci(0x1C,0x1)/Pci(0x0,0x0)
+Key	Type	Value
+device-id	Data	F2150000
+    Маскируем Intel's I225-V 2.5GBe как Apple's I225LM
+    если есть kernel panic на этапе AppleIntelI210Ethernet kext, то поменять путь на PciRoot(0x0)/Pci(0x1C,0x4)/Pci(0x0,0x0)
+
+
+    Аудио кодек у меня Realtek ALC4080 и его нет в списке поддерживаемых AppleALC - https://github.com/acidanthera/AppleALC/wiki/Supported-codecs
+    Поэтому путь PciRoot(0x0)/Pci(0x1b,0x0) можно удалить
+
+
+
+
+
+Kernel
+
+Patch
+
+Intel's I225-V 2.5GBe
+this is only needed on Catalina and Big Sur, up to 11.3
+
+Key	Type	Value
+Base	String	__Z18e1000_set_mac_typeP8e1000_hw
+Comment	String	I225-V patch
+Count	Number	1
+Enabled	Boolean	True
+Find	Data	F2150000
+Identifier	String	com.apple.driver.AppleIntelI210Ethernet
+MinKernel	String	19.0.0
+MaxKernel	String	20.4.0
+Replace	Data	F3150000
+
+
+Quirks
+
+AppleXcpmCfgLock	YES
+    Not needed if CFG-Lock is disabled in the BIOS
+DisableIoMapper	YES
+    Not needed if VT-D is disabled in the BIOS
+LapicKernelPanic	NO
+    HP Machines will require this quirk
+PanicNoKextDump	YES	
+PowerTimeoutKernelPanic	YES	
+
+
+
+
+
+
+
+
+
+
+
+Misc
+
+Quirk
+
+HideAuxiliary	YES
+    Press space to show macOS recovery and other auxiliary entries
+
+
+Debug
+
+AppleDebug	YES
+ApplePanic	YES
+DisableWatchDog	YES
+Target	67
+    Тут подробнее - https://dortania.github.io/OpenCore-Install-Guide/troubleshooting/debug.html#config-changes
+
+
+Security
+
+AllowSetDefault	YES	
+BlacklistAppleUpdate	YES	
+ScanPolicy	0	
+SecureBootModel	Default	Leave this as Default for OpenCore to automatically set the correct value corresponding to your SMBIOS. The next page goes into more detail about this setting.
+    Подробнее об этом:
+        https://github.com/perez987/Apple-Secure-Boot-and-Vault-with-OpenCore
+    !!! На macOS 14.4+ перед установкой или обновлением macOS нужно ставить значение Disabled либо использовать iBridged.kext либо использовать RestrictEvents.kext + revpatch=sbvmm
+        https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/S_System_Updates/OTA_Updates.md
+        https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/W_Workarounds/macOS14.4.md
+        https://github.com/dortania/OpenCore-Install-Guide/pull/473
+        https://dortania.github.io/OpenCore-Install-Guide/config.plist/security.html
+    ??? Проверить с отключенныи SecureBoot в BIOS/UEFI
+    Это можно решить с помощью кекста iBridged.kext (об этом ниже)
+
+Vault	Optional
+    This is a word, it is not optional to omit this setting. You will regret it if you don't set it to Optional, note that it is case-sensitive
+
+
+
+
+
+
+
+NVRAM
+
+Add
+
+4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14
+DefaultBackgroundColor 00000000
+
+4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102
+rtc-blacklist: <>
+
+7C436110-AB2A-4BBB-A880-FE41995C9F82
+boot-args
+-v debug=0x100 keepsyms=1 agdpmod=pikera -wegnoigpu e1000=0
+    аргумент e1000 не нужен вместе с кекстом AppleIGC.kext
+csr-active-config: 00000000
+run-efi-updater: No
+
+Delete
+
+WriteFlash	YES
+
+
+
+
+
+
+
+
+
+PlatformInfo
+
+MacPro7,1
+
+AdviseFeatures: NO
+MaxBIOSVersion: NO
+ProcessorType: 0
+SpoofVendor: YES
+SystemMemoryStatus: Auto
+UpdateDataHub: YES
+UpdateNVRAM: YES
+UpdateSMBIOS: YES
+UpdateSMBIOSMode: Create
+    !!! UpdateSMBIOSMode возможно стоит выставить в Custom и включить квирк CustomSMBIOSGuid, чтобы предотвратить влияние OpenCore на Windows
+
+
+
+
+
+
+
+
+UEFI
+
+ConnectDrivers: YES
+
+Drivers
+
+HfsPlus.efi
+OpenRuntime.efi
+
+
+APFS
+
+Catalina (10.15.4)	1412101001000000	20200306
+
+
+
+
+
+
+
+----------
+
+
+
+https://chriswayg.gitbook.io/opencore-visual-beginners-guide/advanced-topics/using-alder-lake
+
+
+ACPI -> Add
+
+SSDT-PLUG-ALT
+    В официальных репозиториях лежит только исходник .dsl - https://github.com/acidanthera/OpenCorePkg/blob/master/Docs/AcpiSamples/Source/SSDT-PLUG-ALT.dsl
+    Скомпилированные .aml версии можно найти в сторонних репозиториях
+        https://github.com/luchina-gabriel/youtube-files/blob/main/SSDT-PLUG-ALT.aml
+        https://github.com/Chromeintosh/croscorebootpatch/blob/main/SSDT-PLUG-ALT.aml
+        https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-PLUG-DRTNIA.aml
+    Также с помощью SSDT-Time можно сгенерировать этот файл и, наверное, это будет более правильно
+
+
+
+SSDTs
+Very similar to Comet Lake, except for the additional SSDT-PLUG-ALT.aml
+
+SSDT-PLUG-ALT.aml (required)
+SSDT-AWAC.aml (required)
+SSDT-EC-USBX.aml (required)
+SSDT-SBUS.aml (optional)
+SSDT-USBW.aml (optional) Works with USBWakeFixup.kext to enable proper wake from sleep.
+SSDT-DMAC.aml (occasionally used) As on a real MacPro 7,1 : "the DMAC Direct Memory Access Controller provides an interface between the bus and the input-output devices , share the bus with the processor to make the data transfer, speedups the memory operations by bypassing the involvement of the CPU ".
+SSDT-HPET.aml (occasionally used) - Patches out IRQ conflicts. Check: SSDTs: The easy way (SSDTTime > HPET).
+SSDT-DTPG.aml (occasionally used) - Implements DTGP method that is needed by other SSDTs. Related to Thunderbolt.
+
+
+
+ACPI -> Patch
+
+TableSignature  OemTableId        TableLength  Find              Replace           Count  Comment 
+44534454                          0            4D435F5F          4D434843          0      Change MC__ to MCHC
+53534454        4967667853736474  0            4D435F5F          4D434843          0      Change MC__ to MCHC
+53534454        475357417070      0            4303141941444247  4303141958444247  1      Change ADBG to XDBG
+
+
+Kernel -> Emulate
+
+Emulate a Comet Lake CPU (0x0A0655)
+Cpuid1Data    55060A00000000000000000000000000
+Cpuid1Mask    FFFFFFFF000000000000000000000000
+MinKernel     19.0.0
+
+
+Kernel -> Quirks
+
+ProvideCurrentCpuInfo Yes
+
+
+
+
+
+
+
+-----
+
+
+
+
+
+
+
+Кексты:
+
+XHCI-unsupported
+https://github.com/kaoskinkae/USBInjectAll
+https://github.com/kaoskinkae/USBInjectAll/releases/download/v1.0.0/USBInjectAll2.kext.zip
+XHCI-unsupported.kext - нужен (но какую проблему он решает?)
+Тут указано, что он нужен для Intel 600-серии, есть у USB DeviceID:VendorID это 7AE0:8086
+https://elitemacx86.com/threads/how-to-fix-usb-ports-on-macos.691/
+Я посмотрел в Hackintool и у меня действительно 7AE0:8086
+
+
+LAN/Ethernet Intel i225-v
+https://github.com/dr0pmead/AppleIGC
+или
+https://github.com/SongXiaoXi/AppleIGC
+    возможно лучше версию из комментария https://github.com/SongXiaoXi/AppleIGC/pull/42#issuecomment-6977722099
+    с AppleIGC v1.9 от @SongXiaoXi - не работает Ethernet в macOS 26 при включенном AppleVTD, поэтому лучше использовать реализацию AppleIGC v1.8.2 от @dr0pmead
+но этот не работает:
+https://github.com/laobamac/SimpleGBE
+
+
+Wifi Intel AX211
+AirDrop не будет работать в любом случае, для него нужен модуль от Broadcom
+macOS 15+
+https://github.com/laobamac/itlwm
+optional bootargs: itlwm_he=1
+or
+macOS 14-
+https://github.com/OpenIntelWireless/itlwm
+
+
+Bluetooth Intel AX211
+https://github.com/laguillo/IntelBTUnified
+or
+https://github.com/macintelk/IntelBTUnified
+https://github.com/macintelk/IntelBTUnified/blob/main/INSTALL/IntelBTUnified.kext.zip
+or
+BlueToolFixup.kext
+IntelBluetoothFirmware.kext
+IntelBTPatcher.kext
+https://github.com/acidanthera/BrcmPatchRAM
+https://github.com/OpenIntelWireless/IntelBluetoothFirmware
+    https://github.com/quangvinhdam/IntelBluetoothFirmware-v2.5.0
+https://github.com/OpenIntelWireless/IntelBluetoothFirmware/issues/505#issuecomment-3370000263
+https://github.com/lshbluesky/IntelBluetoothFirmware
+https://github.com/macintelk/IntelBluetoothFirmware / https://github.com/macintelk/IntelBluetoothFirmware/blob/master/INSTALL/IntelBTPatcher.kext.zip
+https://github.com/crazyhulk/IntelBluetoothFirmware
+
+
+Для работы AirDrop есть экспериментальные кексты
+для Wifi+Bluetooth:
+(AirDrop у меня заработал)
+https://github.com/retropineaple/ForbiddenItlwm
+или
+(эти у меня крашили систему при запуске)
+https://github.com/crazyhulk/itlwm
+https://github.com/crazyhulk/BlueToolFixup-FixA2DP-BLE
+
+
+Для исправления слова Unknown на месте названия процессора в окне Об этом Mac
+необходимо использовать кекст RestrictEvents.kext
+https://github.com/acidanthera/RestrictEvents
+и добавить в
+NVRAM -> Add -> 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102
+следующие строки:
+<key>revcpu</key>
+<integer>1</integer>
+<key>revcpuname</key>
+<string>Intel(R) Core(TM) i7-14700</string>
+<key>revpatch</key>
+<string>sbvmm,cpuname</string>
+а в
+NVRAM -> Delete -> 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102
+следующие строки:
+<string>revcpu</string>
+<string>revcpuname</string>
+<string>revpatch</string>
+А в секцию PlatformInfo -> Generic
+в пункт ProcessorType указать значение 3841
+<key>ProcessorType</key>
+<integer>3841</integer>
+оно соответствует hex - 0F01 из
+https://github.com/acidanthera/OpenCorePkg/blob/master/Include/Apple/IndustryStandard/AppleSmBios.h
+подробнее об этом
+https://elitemacx86.com/threads/how-to-fix-unknown-cpu-in-about-this-mac-clover-opencore.1028/
+https://github.com/corpnewt/CPU-Name
+https://olarila.com/topic/40943-how-to-fix-unknown-cpu-with-clover-on-hackintosh/
+https://www.youtube.com/watch?v=WyD2R7dltLo
+
+
+Для более корректной работы ядер и потоков процессора
+необходимо использовать кекст CpuTopologyRebuild.kext
+https://github.com/b00t0x/CpuTopologyRebuild
+и добавить в
+bootargs:
+ctrsmt=full
+а также добавить патчи для принудительного распознавания Hyper-Threading:
+https://github.com/b00t0x/CpuTopologyRebuild/blob/master/patches_ht.plist
+
+
+Чтобы сделать нативный Apple SecureBoot
+нужно квирк SecureBootModel поставить в Default
+и добавить кекст iBridged.kext
+https://github.com/Carnations-Botanica/iBridged
+кекст iBridged.kext не совместим с стандартным WhateverGreen.kext от acidanthera
+поэтому нужно использовать WhateverGreen.kext от разработчика iBridged.kext
+https://github.com/Carnations-Botanica/WhateverGreen
+скомпилированные бинарники тут
+https://github.com/Carnations-Botanica/iBridged/issues/5
+
+
+
+
+
+
+-----
+
+
+
+
+По поводу проверки работу DRM (просмотр защищенного контента)
+https://applelife.ru/threads/zavod-intel-quick-sync-video.817923/page-285#post-1062943
+
+> скачай ролик и попробуй его просмотреть
+https://drive.google.com/file/d/1KxpsI1AVd0_aVAhbhhXDvkqZyc6X0SPh/view?usp=sharing
+> Звук идет, видео отсутствует...
+> Так и должно быть, если ты ничего не делал с DRM
+
+Судя по тому, что говорят нейронки - правильная/полноценная возможность просмотра DRM контента в 4K на macOS возможна только в приложениях Apple TV+, Netflix, Amazon Prime Video в Safari и приложении TV, потому что в них реализована поддержка аппаратного FairPlay.
+И для этого обязательно должна быть совместимая видеокарта от AMD.
+
+В сторонних браузерах (Google Chrome, Firefox, Edge): Программный DRM (Widevine) работает без проблем только с WhateverGreen.kext (Netflix, Кинопоиск, YouTube Premium и т.д. будут показывать, но обычно в качестве до 720p/1080p, без 4K).
+
+
+
+
+
+----- ----- -----
+
+
+Известные особенности:
+
+
+-----
+
+
+1. Сетевая карта Intel I225-V
+
+По гайду с dortania для Comet Lake не удалось завести проводную сеть Ethernet с встроенным Intel i225-V
+https://dortania.github.io/OpenCore-Install-Guide/config.plist/comet-lake.html#add-2
+Вероятно эти инструкции актуальны только для macOS BigSur или старее
+потому что у меня в macOS Sequoia 15.7.2 это не сработало и Ethernet-контроллер не был виден системой
+
+В итоге нашел 2 рабочих пути завести сеть Intel i225-V
+https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore
+
+
+1. Использование кекста AppleIGC.kext
+https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/I225-V_FIX.md#option-1-add-appleigckext
+https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/Docs/Networking/Enabling_AppleIGC.md
+-
+https://github.com/dr0pmead/AppleIGC
+или
+https://github.com/SongXiaoXi/AppleIGC
+    возможно лучше версию из комментария https://github.com/SongXiaoXi/AppleIGC/pull/42#issuecomment-6977722099
+    с AppleIGC v1.9 от @SongXiaoXi - не работает Ethernet в macOS 26 при включенном AppleVTD, поэтому лучше использовать реализацию AppleIGC v1.8.2 от @dr0pmead
+
+вместе с этим кекстом говорится, что все другие патчи/аргументы/кексты для завода Intel I225-V - нужно убрать
+
+
+2. Использование кекста AppleIntelI210Ethernet.kext и SSDT-I225V.aml
+https://github.com/corpnewt/ProperTree/issues/152#issuecomment-1336002994
+
+https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/I225-V_FIX.md#option-2-using-a-ssdt-with-corrected-header-description-obsolete
+https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/01_Adding_missing_Devices_and_enabling_Features/Intel_I225-V_Fix_(SSDT-I225V)/README.md#method-2-adding-ssdt-i225-v-obsolete
+-
+https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/01_Adding_missing_Devices_and_enabling_Features/Intel_I225-V_Fix_(SSDT-I225V)/AII210E.zip
+https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/Additional_Files/I225-V/SSDT-I225V.aml.zip?raw=true
+https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/Hardware_Support/I225-V/SSDT-I225V.aml.zip
+https://github.com/corpnewt/ProperTree/files/10145329/AppleIntelI210Ethernet.kext.zip
+https://github.com/corpnewt/ProperTree/files/10145334/SSDT-I225V.aml.zip
+
+вместе с этим кекстом говорится, что все другие патчи/аргументы/кексты для завода Intel I225-V - нужно убрать
+
+Хоть в dortania указано, что в DeviceProperties необходимо добавить путь
+PciRoot(0x0)/Pci(0x1C,0x1)/Pci(0x0,0x0)
+но Hackintool показал, что к устройству Intel i225-v у меня путь другой
+PciRoot(0x0)/Pci(0x1C,0x3)/Pci(0x0,0x0)
+и добавить
+device-id	Data	F2150000
+
+Также там часто указано про включение VT-d и исправление SSDT-DMAR, но Vt-D в биосе у меня и так включен, а таблицы DMAR я не трогал - все работает и без их исправления
+Хотя решил на всякий случай и их исправить
+
+Также там указаны и другие способы включения сетевой карты Intel i225-v, такие как перепрошивка самой сетевой карты
+https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/I225_stock_vs_cstmfw.md
+или для старых macOS - FakePCIID и другое
+
+
+-----
+
+
+2. Включение AppleVTD
+
+Во многих руководствах часто встречается информация, что Apple начиная с macOS Monterey (вероятно именно с v12.3) в очередной раз переработала некоторые внутренности системы и теперь необходимо уделять внимание тому, что работает с
+AppleVTD и DriverKit
+
+Device Type	Requirement
+Motherboard	Supports Intel VT-d
+CPU	Compatible with Intel VT-d
+macOS Version	macOS Monterey or newer
+
+В общем нужно включить VT-d в BIOS/UEFI
+в секции Kernel > Quirks
+DisableIoMapper выставить false
+DisableIoMapperMapping выставить true при условиях:
+    - macOS 13.3+
+    - 16GB+ RAM
+    - iGPU - disabled
+    - DMAR содержит Reserved Memory Regions
+
+Также там говорится, что если используется процессор Intel 12 поколения или новее без встроенной графики и материнская плата 600 серии, то AppleVTD должен работать
+В противном случае нужно его исправлять
+https://github.com/Stick-Study/Universal-EFI-for-Intel-Hybrid-Architecture/wiki/AppleVTD_English#fixing-the-dmar-table
+И как я понял, там в качестве показателя работы указывается, что в IORegistryExplorer есть пункт с AppleVTD
+А если нет, то нужно добавить SSDT-DMAC (если пункта DMAC нет в DSDT или в IORegistryExplorer)
+
+У меня DMAC нет, но AppleVTD - есть
+
+Думаю лучше сделать "по феншую" и исправить DMAR, а также добавить SSDT-DMAC
+https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/00_ACPI/ACPI_Dropping_Tables#example-1-dropping-the-dmar-table
+https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/01_Adding_missing_Devices_and_enabling_Features/DMA_Controller_(SSDT-DMAC)
+
+https://elitemacx86.com/threads/how-to-fix-dmar-table-on-macos-memory-mapping.964/
+https://rutube.ru/video/911d7ad2ac4cd7050033e27e4384f173/
+https://olarila.com/topic/39728-how-to-extract-and-edit-dmar-table-on-hackintosh/
+
+
+-----
+
+
+3. Исправление Unknown в названии процессора Об этом Mac
+
+Для исправления слова Unknown на месте названия процессора в окне Об этом Mac
+необходимо использовать кекст RestrictEvents.kext
+и добавить в
+NVRAM - Add - 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102
+следующие строки
+
+<key>revcpu</key>
+<integer>1</integer>
+<key>revcpuname</key>
+<string>Intel Core i7-14700</string>
+<key>revpatch</key>
+<string>cpuname,diskread,sbvmm,pci</string>
+
+а в NVRAM - Delete - 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102
+
+<string>revcpu</string>
+<string>revcpuname</string>
+<string>revpatch</string>
+
+
+А в секцию PlatformInfo - Generic
+в пункт ProcessorType указать значение 3841
+оно соответствует hex - 0F01 из
+https://github.com/acidanthera/OpenCorePkg/blob/master/Include/Apple/IndustryStandard/AppleSmBios.h
+
+подробнее об этом
+https://elitemacx86.com/threads/how-to-fix-unknown-cpu-in-about-this-mac-clover-opencore.1028/
+https://github.com/corpnewt/CPU-Name
+https://olarila.com/topic/40943-how-to-fix-unknown-cpu-with-clover-on-hackintosh/
+https://www.youtube.com/watch?v=WyD2R7dltLo
+
+
+-----
+
+
+4. Исправление переодических запусков/просыпаний с черным экраном
+
+macOS периодически запускается с черным экраном
+Иногда помогает перезагрузка или несколько перезагрузок, а иногда это не помогает и система продолжает запускаться с черным экраном
+
+На форуме applelife нашел похожий случай и там человек писал, что решил проблему использованием SSDT-BRG0
+https://applelife.ru/threads/ustanovka-macos-sequoia-15-na-intel-pc.2979264/page-149#post-1062331
+и adgpmode=pikera прописать в DeviceProperties указав видеокарту
+https://www.youtube.com/watch?v=auqu3vL2LAE
+
+А здесь тот же человек пишет, что проблема с черным экраном появилась при переходе с OpenCore 1.0.4 на 1.0.5 и вызвана она наличием кекста IntelBTPatcher.kext
+https://applelife.ru/threads/ustanovka-macos-sequoia-15-na-intel-pc.2979264/page-163#post-1066141
+и решается только откатом версии OpenCore
+
+Есть как минимум 3 рабочих способа решить проблему:
+https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore
+
+1. (плохой способ) Прописать в DeviceProperties и на каждый порт назначить фреймбуфер Henbury
+https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore#amd-rx-6600-on-ventura-with-macpro-or-imacpro-smbios
+Это плохой способ, потому что с ним падают показатели производительности в GeekBench
+
+2. (хороший способ) сделать SSDT-BRG0 поправив в нем пути под свою видеокарту
+https://github.com/TylerLyczak/Unsupported-6900XT-Hackintosh-Fix
+https://github.com/acidanthera/OpenCorePkg/blob/master/Docs/AcpiSamples/Source/SSDT-BRG0.dsl
+https://www.tonymacx86.com/threads/guide-macos-13-ventura-on-z390-aorus-elite-with-rx-6600-and-opencore-0-8-6.322865/post-2345103
+После использования SSDT-BRG0 путь к видеокарте (к GFX0) должен смениться с примерно такого
+/PCI0@0/PEG1@1/PEGP@0/pci-bridge/GFX0@0
+на
+/PCI0@0/PEG1@1/PEGP@0/BRG0@0/GFX0@0
+
+3. (хороший способ) сделать SSDT-VEGA поправив в нем пути под свою видеокарту
+https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore
+https://www.tonymacx86.com/threads/guide-macos-13-ventura-on-z390-aorus-elite-with-rx-6600-and-opencore-0-8-6.322865/post-2346227
+
+
+-----
+
+
+5. Проблема - кулеры/вентиляторы видеокарты AMD RX6600 всегда крутятся
+
+А чтобы исправить проблему, что в видеокарте кулеры крутятся всегда, то необходимо в фреймбуфере указать
+Deepbay вместо Henbury.
+С Deepbay кулеры должны включаться начиная с 50 градусов нагрева видеокарты, судя по комментарию на applelife
+https://applelife.ru/threads/ati-radeon-hd-4xxx-hd-5xxx-amd-radeon-hd-6xxx-hd-7xxx-r5-r7-r9-rx-vega.28890/page-1188#post-1032495
+https://applelife.ru/threads/ustanovka-macos-sonoma-14-na-intel-pc.2979103/page-75#post-1040899
+https://www.hackintosh-forum.de/forum/thread/59006-rx-6600-auf-bestehendes-z490-uhd630-sonoma-frage-uhd-passiv-oder-off-smbios-empf/
+https://www.insanelymac.com/forum/topic/351159-rx-6600-xt-henbury-framebuffer-and-zero-rpm-in-monterey-123/
+https://olarila.com/topic/25302-fix-for-slow-amd-gpu-after-monterey-123-update/
+https://github.com/osx86-ijb/amd-radeon-rx-5700xt-macos-123-spoof-fix-workaround
+https://github.com/perez987/RX6600XT-on-macOS-with-softPowerPlayTable/blob/main/README-6600.md
+https://github.com/perez987/RX6600XT-on-macOS-with-softPowerPlayTable
+
+
+-----
+
+
+6. Проблема - внутренние диски определяются как внешние с желтыми иконками
+
+Есть как минимум 2 варианта решения проблемы:
+https://elitemacx86.com/threads/how-to-fix-internal-drives-shown-as-external-on-macos-clover-opencore.1078/
+
+1. Через Device Properties в config.plist
+https://www.youtube.com/watch?v=pJB36rF-VYQ
+Сначала сзнать PCI путь к NVMe SSD через Hackintool или gfxutil
+и в config.plist в DeviceProperties добавить этот путь и кнему такие значения:
+Key = built-in
+Value = 01000000
+Type = DATA
+
+2. Испольовать кекст Innie.kext
+https://github.com/cdf/Innie
+
+3. Сделать SSDT
+https://elitemacx86.com/threads/how-to-fix-internal-drives-shown-as-external-on-macos-clover-opencore.1078/
+
+
+-----
+
+
+7. Проблема - частота процессора не достигает максимальной судя по показаниям IntelPowerGadget
+
+Я заметил неприятную особенность:
+- когда у меня SMBIOS MacPro7,1, то частота процессора не поднимается выше 4,2 ГГц и в GeekBench результаты буквально в 2 раза меньше (и в Single Core и в Multi Core), чем в Windows 11
+- когда у меня SMBIOS iMacPro1,1, то с частотами, вроде бы, все нормально и результаты в GeekBench примерно такие же как и в Windows
+
+Все это на этом тестовом EFI - https://mega.nz/file/dj4ShKYK#Ke9hTztxr9OpJ0ZuPz47dRX5J2ilIwueIedJ-i71kgY
+
+Казалось бы, ставь SMBIOS iMacPro1,1 и двигайся дальше, но мне хочется пользоваться хакитошем с SMBIOS MacPro7,1 (2019), а не iMacPro1,1 (2017) потому что у меня есть стойкое ощущение, что macOS может "понимать", что у более свежего компьютера с более свежим процессором как-бы больше возможностей (как в плане энергопотребления, так и функционал/инструкции самого процессора)
+Я давно запомнил один момент из очень давнего сравнения разных компьютеров Mac и хакинтоша в том числе от блогера "Ай, как просто" (видео называется "Убийство: Hackintosh против топового Mac Pro и MacBook Pro! Результат вас удивит!" и на ютубе я этого видео сейчас не нашел, но судя по посту - https://vk.com/wall-50883936_69545 видео из 2017 года)
+https://dzen.ru/video/watch/60c52bb8e6b3e769d4d33712
+... там один интересный момент - при рендере в Final Cut на компьютерах Mac Pro - Final Cut для компьютеров на Xeon предлагает дополнительные опции ускорения/оптимизации.
+Может быть и тут в каких-то момент под капотом macOS, сама операционка для MacPro7,1 имеет какие-то оптимизации по сравнению с iMacPro1,1...
+Но это лишь моя гипотеза.
+
+хакинтош с SMBIOS MacPro7,1 macOS выставляет максимальную частоту процессора - 4,2 ГГц, хотя в характеристиках i7-14700 заявлено 5,4 ГГц (при турбобусте)
+https://www.techpowerup.com/cpu-specs/core-i7-14700.c3442
+Как не меняя SMBIOS изменить потолок частоты для процессора в macOS?
+https://applelife.ru/threads/voprosy.2979513/page-5#post-1072404
+
+Скачать последний IntelPowerGadget v3.7.0 можно тут:
+https://www.intel.com/content/dam/develop/external/us/en/documents/downloads/intel-power-gadget.dmg
+https://www.intel.com/content/dam/develop/external/us/en/documents/Intel-Power-Gadget-v3.7.0.dmg
+https://github.com/nocontent06/Intel-Power-Gadget/releases/download/3.7.0/IntelPowerGadget3.7.0.dmg
+на официальном сайте
+https://www.intel.com/content/www/us/en/developer/archive/tools/power-gadget.html
+его запретили из-за каких-то угроз безопасности/уязвимостей?
+https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01037.html
+
+Для решения проблемы необходимо использова CPUFriend.kext и сгенерировать для него CPUFriendDataProvider.kext и есть 2 пути получить CPUFriendDataProvider.kext:
+
+1. Использовать готовый CPUFriendDataProvider.kext от @Vandroiy
+https://applelife.ru/threads/frequencyvectors-cpufriend.1869656/page-15#post-937613
+> CPUFriend + правленный DataProvider. Можешь этот взять. Он делался для 11Gen но прекрасно подойдёт и для 10Gen. Делался на базе векторов от iMac20,1. В нём и HWP включен и убраны лимиты QOS. Тут подробности - https://applelife.ru/threads/ustanovka-macos-big-sur-11-na-intel-pc.2945052/page-547#post-934923
+> Ну и SSDT-PLUG обязательно должна быть включена.
+https://i.applelife.ru/2021/04/487863_CPUFriendDataProvider.kext.zip
+
+2. Сгенерировать с помощью ResourceConverter.sh
+https://applelife.ru/threads/voprosy.2979513/page-5#post-1072440
+У проекта CPUFriend есть утилита ResourceConverter.sh - https://github.com/acidanthera/CPUFriend/blob/master/Tools/ResourceConverter.sh
+И документация по ней в общей инструкции по CPUFriend - https://github.com/acidanthera/CPUFriend/blob/master/Instructions.md
+Находим FrequencyVectors от iMacPro1,1 в оригинальном X86PlatformPlugin используя board-id от желаемой модели
+.../X86PlatformPlugin.kext/Contents/Resources/Mac-7BA5B2D9E42DDD94.plist
+и скармливаем ResourceConverter'у этот plist-файл
+./ResourceConverter.sh --kext /path/to/Mac-7BA5B2D9E42DDD94.plist
+и получаем codeless-кекст CPUFriendDataProvider.kext который по большей части будет состоять из указанного нами plist-файла
+https://i.applelife.ru/2025/12/510079_CPUFriendDataProvider_from_board-id_iMacPro11.zip
+
+
+Я пробовал сгенерировать CPUFriendDataProvider.kext с помощью утилиты https://github.com/corpnewt/CPUFriendFriend, указав SMBIOS MacPro7,1 но это не решило проблему. Возможно если указывать SMBIOS iMacPro1,1 то это будет как вариант 2 и решит проблему, но я не проверял.
+
+
+-----
+
+
+8. Проблема - USBMapping
+
+Сначала я пытался сделать карту USB из под Windows с помощью утилиты USBToolBox
+https://github.com/USBToolBox/tool
+и также пробовал чуть более новую версию
+https://github.com/laobamac/USBToolBox
+но там всплыла проблема - 2 USB порта на системнике отображались в 1 USB 2.0 порте в схеме утилиты.
+Один из этих портов был USB 2.0 с клавиатурой Cougar Vantar, а другой порт с флешкой
+
+Поэтому лучше сначала запустить macOS c кекстом USBInjectAll.kext
+https://github.com/kaoskinkae/USBInjectAll
+https://github.com/kaoskinkae/USBInjectAll/releases/download/v1.0.0/USBInjectAll2.kext.zip
+и выполнить маппинг портов с помощью утилиты
+https://github.com/corpnewt/USBMap
+https://dortania.github.io/OpenCore-Post-Install/usb/intel-mapping/intel.html
+или
+https://github.com/benbaker76/Hackintool
+или вручную построить карту USB
+https://dortania.github.io/OpenCore-Post-Install/usb/manual/manual.html
+https://aplus.rs/2020/usb-mapping-how/
+
+вот краткий порядок
+https://forum.amd-osx.com/threads/amd-usb-port-custom-mapping-mini-guide.1473/post-17423
+
+Также:
+- патчи переименований XHCI to XHC, EHCI to EHC и прочее - не нужны с кекстом-картой USB
+- обязательно нужен SSDT-RHUB.aml, без него будет мгновенное пробуждение при уходе в сон https://dortania.github.io/Getting-Started-With-ACPI/Universal/rhub.html
+- обязательно внутренним портам в материнке задать тип Internal, иначе от них macOS будет просыпаться в рандомные моменты
+
+Также при маппинге с помощью https://github.com/corpnewt/USBMap я обнаружил, что в 2х портах USB 3.0 (синие сзади материнке) при подключении флешки с поддержкой USB 3.0 в USBMap отображалось, что флешка вставлена в порты USB 2.0 со скоростью 480 МБит/с
+Наверное что-то не так с материнкой или системой, не знаю почему так было. С дургими портами все определялось нормально.
+
+Также для правильной работы питания по USB нужен SSDT-USBX.aml, который утилита USBMap генерирует при генерации конфига, либо можно его взять на dortania
+https://dortania.github.io/OpenCore-Post-Install/usb/misc/power.html
+
+
+-----
+
+
+9. Проблема - компьютер раз в ~1-2 часа сам просыпается на ~1 минуту и засыпает
+
+В логе по
+log show | grep "Wake reason"
+были указаны пробуждения по причине
+Wake reason: RTC XDCI USBW (User)
+начал как гуглить слова "wake rtc" и "wake xdci", так и искать их здесь на форуме и нашел упоминание моей проблемы
+https://applelife.ru/goto/post?id=999735#post-999735
+> Включите патч от пробуждения по RTC
+
+и пост от vit9696
+https://applelife.ru/goto/post?id=845803#post-845803
+По поводу просыпания от SU Wake RTC на 10.15 ночью каждые 5-15 минут, как на хаках, так и на маках. Я с этим относительно долго провозился, но пока не нашёл ничего лучше, чем просто отключить возможность просыпаться от RTC для всей операционной системы.
+Патч присутствует в примере конфигурации OpenCore - https://github.com/acidanthera/OpenCorePkg/blob/5b673aa/Docs/Sample.plist#L405-L432
+Надо найти нормальное решение этой проблемы, конечно, и зарепортить её в Apple, так что если у кого есть настоящик, можно собрать логи и создать radar. Но пока так. @Andrey1970, добавь в шапку, пожалуйста.
+Историческая справка:
+— https://applelife.ru/posts/842483
+— https://applelife.ru/posts/842528
+— https://applelife.ru/posts/842541
+— https://applelife.ru/posts/842886
+Для Clover так - https://applelife.ru/posts/879611
+
+включив в конфиге патч "Disable RTC wake scheduling" - проблема со сном/пробуждением, вроде как, полностью решена.
+
+
+-----
+
+
+10. Проблема - приложение IntelPowerGadget крашится при запуске
+
+Выяснил, что Intel Power Gadget крашился из-за наличия в DeviceProperties
+<key>PciRoot(0x0)/Pci(0x14,0x3)</key>
+   <dict>
+    <key>IOName</key>
+    <string>pci14e4,43a0</string>
+   </dict>
+
+Это нужно чтобы замаскировать мой беспроводной сетевой модуль Intel AX211 под BCM4360, чтобы OCLP подумал, что у меня старый Mac и предложил интегрировать рут-патчи.
+Например в этой инструкции - https://github.com/sap24601/Native-Wifi-for-Hackintoshes-with-Intel-Wireless-cards-on-macOS-sequoia
+
+Если закомментировать или удалить этот пункт в DeviceProperties - Intel Power Gadget запускается без проблем.
+Я писал об этом тут - https://applelife.ru/threads/voprosy.2979513/page-4#post-1072355
+
+Сейчас для работы модуля Intel AX211 (Wifi + Bluetooth) достаточно использовать кексты
+https://github.com/retropineaple/ForbiddenItlwm
+или
+https://github.com/laobamac/itlwm
+или
+https://github.com/OpenIntelWireless/itlwm
+
+
+-----
+
+
+11. Проблема - нельзя использовать обычный WhateverGreen с iBridged
+
+Вместе с кекстом iBridged.kext
+https://github.com/Carnations-Botanica/iBridged
+будет конфликтовать кекст WhateverGreen от acidanthera - компьютер будет запускаться с черным экраном или что-то еще.
+
+Чтобы решить проблему нужно использовать WhateverGreen.kext от того же разработчика
+https://github.com/Carnations-Botanica/WhateverGreen
+но он не оставил скомпилированных версий, поэтому я скомпилировал сам и положил тут:
+https://github.com/Carnations-Botanica/iBridged/issues/5
+https://applelife.ru/threads/novye-keksty.2979645/#post-1077891
+https://github.com/user-attachments/files/35512978/WhateverGreen-1.7.1-DEBUG.by.Carnations-Botanica.zip
+https://github.com/user-attachments/files/35512979/WhateverGreen-1.7.1-RELEASE.by.Carnations-Botanica.zip
+либо использовать кекст NootRX.kext
+https://chefkiss.dev/applehax/nootrx/
+https://github.com/ChefKissInc/NootRX
+https://git.chefkiss.dev/api/packages/AppleHax/generic/NootRX/nightly/Artifacts.zip
+
+
+
+
+
+
+
+
+
+
+
+
+---------------------
+
+
+Итоговые кексты:
+
+https://github.com/acidanthera/Lilu
+
+https://github.com/acidanthera/VirtualSMC
+
+https://github.com/dr0pmead/AppleIGC
+или
+https://github.com/SongXiaoXi/AppleIGC
+    возможно лучше версию из комментария https://github.com/SongXiaoXi/AppleIGC/pull/42#issuecomment-6977722099
+    с AppleIGC v1.9 от @SongXiaoXi - не работает Ethernet в macOS 26 при включенном AppleVTD, поэтому лучше использовать реализацию AppleIGC v1.8.2 от @dr0pmead
+
+https://git.chefkiss.dev/AppleHax/SMCRadeonSensors
+
+https://github.com/acidanthera/CpuTscSync
+
+https://github.com/acidanthera/FeatureUnlock
+
+https://github.com/acidanthera/RestrictEvents
+
+https://github.com/acidanthera/NVMeFix
+
+https://github.com/acidanthera/CPUFriend + https://i.applelife.ru/2021/04/487863_CPUFriendDataProvider.kext.zip
+
+https://github.com/b00t0x/CpuTopologyRebuild
+
+https://github.com/kaoskinkae/USBInjectAll/releases/download/v1.0.0/USBInjectAll2.kext.zip / XHCI-unsupported only
+
+https://github.com/Carnations-Botanica/iBridged
+
+https://github.com/Carnations-Botanica/WhateverGreen
+https://github.com/Carnations-Botanica/iBridged/issues/5
+https://applelife.ru/threads/novye-keksty.2979645/#post-1077891
+https://github.com/user-attachments/files/35512978/WhateverGreen-1.7.1-DEBUG.by.Carnations-Botanica.zip
+https://github.com/user-attachments/files/35512979/WhateverGreen-1.7.1-RELEASE.by.Carnations-Botanica.zip
+
+...
+
+https://github.com/retropineaple/ForbiddenItlwm
+    Порядок кекстов очень важен!
+https://github.com/acidanthera/BrcmPatchRAM
+https://github.com/OpenIntelWireless/IntelBluetoothFirmware
+https://github.com/lshbluesky/IntelBluetoothFirmware
+    https://github.com/quangvinhdam/IntelBluetoothFirmware-v2.5.0
+    чтобы работал Bluetooth необходимо в NVRAM -> Add -> 7C436110-AB2A-4BBB-A880-FE41995C9F82 добавить
+        bluetoothExternalDongleFailed Data 00
+        bluetoothInternalControllerInfo Data 0000000000000000000000000000
+    и еще в NVRAM -> Delete -> 7C436110-AB2A-4BBB-A880-FE41995C9F82 добавить
+        bluetoothExternalDongleFailed
+        bluetoothInternalControllerInfo
+or
+с этими кекстами Bluetooth работает, но не работает AirDrop
+https://github.com/laguillo/IntelBTUnified
+https://github.com/macintelk/IntelBTUnified
+https://github.com/macintelk/IntelBTUnified/blob/main/INSTALL/IntelBTUnified.kext.zip
+
+или
+https://github.com/kgp-macPro/AirportItlwm-Tahoe
+    https://github.com/eduardodlz03/Tahoe26-Intel-Bluetooth-AX211
+
+или
+https://github.com/Ersiter/Eric-AirportItlwm
+
+-----
+
+Попробовать:
+
+Балансировка задач между ядрами
+https://github.com/rodgod-rr/IntelHybridCores
+- попробовал, нет видимых изменений
+наверное это актуально на мобильных системах, чтобы более грамотно использовать заряд аккумулятора
+вернулся на использование CpuTopologyRebuild
+
+
+Завод Intel iGPU
+https://github.com/b00t0x/WhateverXe
+https://github.com/b00t0x/WhateverXe-Graphics
+https://github.com/macintelk/WhateverXe
+https://github.com/retropineaple/WhateverXe
+https://github.com/retropineaple/whateverxe-hp-envy-x360
+https://github.com/watchthelight-labs/WTLIntelGfx
+https://labs.watchthelight.org/WTLIntelGfx/
+- ничего из этого я не стал пробовать
+потому что по описанию там кексты для встроенных Intel iGPU и/или для дискретных Intel ARC, для случаев когда это единственные видеокарты и/или через эти видеокарты выводится картинка на монитор.
+Я хотел заставить работать Intel UHD 770, чтобы она работала в качестве дополнительного аппаратного ускорения, как это делается в iMac (и, соответственно, сменить SMBIOS например на iMac20,1 или iMac20,2)
+
+
+---------------------
+
+
+Итоговые SSDT:
+
+
+SSDT-PLUG-ALT
+    В официальных репозиториях лежит только исходник .dsl - https://github.com/acidanthera/OpenCorePkg/blob/master/Docs/AcpiSamples/Source/SSDT-PLUG-ALT.dsl
+    Скомпилированные .aml версии можно найти в сторонних репозиториях
+        https://github.com/luchina-gabriel/youtube-files/blob/main/SSDT-PLUG-ALT.aml
+        https://github.com/Chromeintosh/croscorebootpatch/blob/main/SSDT-PLUG-ALT.aml
+        https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-PLUG-DRTNIA.aml
+    Также с помощью SSDT-Time можно сгенерировать этот файл и, наверное, это будет более правильно
+
+SSDT-EC-USBX
+    https://dortania.github.io/Getting-Started-With-ACPI/Universal/ec-fix
+        https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-EC-USBX-DESKTOP.aml
+
+SSDT-AWAC
+    https://dortania.github.io/Getting-Started-With-ACPI/Universal/awac
+        https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-AWAC.aml
+
+SSDT-RHUB
+    https://dortania.github.io/Getting-Started-With-ACPI/Universal/rhub
+        https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-RHUB.aml
+
+SSDT-VEGA
+    поправив в нем пути под свою видеокарту, взяв их в gfxutil
+    https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore
+    https://www.tonymacx86.com/threads/guide-macos-13-ventura-on-z390-aorus-elite-with-rx-6600-and-opencore-0-8-6.322865/post-2346227
+
+
+-----
+
+
+Проверить необходимость:
+
+SSDT-SBUS-MCHC
+    https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/01_Adding_missing_Devices_and_enabling_Features/System_Management_Bus_and_Memory_Controller_(SSDT-SBUS-MCHC)/README.md
+    https://dortania.github.io/Getting-Started-With-ACPI/Universal/smbus-methods/manual.html#edits-to-the-sample-ssdt
+
+SSDT-HPET
+    нет универсального, генерируется в SSDTTime
+
+SSDT-USBW
+    SSDT-USBW не нужен, если используется SSDT-EC-USBX, потому что в SSDT-EC-USBX уже есть все то, что есть в SSDT-USBW
+        https://dortania.github.io/Getting-Started-With-ACPI/Universal/ec-fix
+            https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-EC-USBX-DESKTOP.aml
+    нужен в паре с USBWakeFixup.kext для того, чтобы можно было разбудить систему по нажатию на клавиатуру или мышь
+    при этом сначала нужно проверить работает ли это в Windows
+    и при необходимости в BIOS/UEFI включить функции "Resume by USB Device" и/или "USB Standby Power S4/S5"
+        но я эту функцию в BIOS/UEFI отключил, потому что с ней у меня даже компьютер включается из выключенного состояния просто по нажатию на клавиатуру
+    https://dortania.github.io/OpenCore-Post-Install/usb/misc/keyboard.html#method-2-create-a-fake-acpi-device
+    https://github.com/osy/USBWakeFixup
+    я проверил, без этого кекста macOS просыпается с черным экраном при нажатии на клавиатуре или мышки, но при нажатии на кнопке на корпусе - просыпается без проблем, как обычно
+
+SSDT-DMAR
+    https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/00_ACPI/ACPI_Dropping_Tables#example-2-replacing-the-dmar-table-by-a-modified-one
+    https://github.com/Stick-Study/Universal-EFI-for-Intel-Hybrid-Architecture/wiki/AppleVTD_English
+
+SSDT-DMAC
+    https://github.com/Stick-Study/Universal-EFI-for-Intel-Hybrid-Architecture/wiki/AppleVTD_English
+
+
+-----
+
+Вроде бы точно не нужно:
+
+SSDT-DTPG
+    В современных сборках на базе OpenCore отдельный файл SSDT-DTPG.aml практически не используется по двум причинам:
+    1. DeviceProperties в config.plist: Передача параметров устройствам (звук, графика, сеть) теперь делается напрямую через раздел DeviceProperties в конфигураторе OpenCore — это проще, безопаснее и не требует правки ACPI.
+    2. Встраивание в другие SSDT: Если методу DTGP всё же нужно сработать внутри какого-то специфического патча (например, для Thunderbolt или старых патчей батареи), его код обычно встраивают прямо в этот конкретный SSDT, а не выносят отдельным файлом.
+
+-----
+
+Сборка информации по SSDT:
+https://elitemacx86.com/threads/common-ssdt-usage-for-macos.1182/
+
+
+
+---------------------
+
+
+Настройка сна
+https://dortania.github.io/OpenCore-Post-Install/universal/sleep.html#preparations
+
+sudo pmset autopoweroff 0
+sudo pmset powernap 0
+sudo pmset standby 0
+sudo pmset proximitywake 0
+sudo pmset tcpkeepalive 0
+
+sudo pmset autopoweroff 0 — отключает режим автоматического глубокого сна, регламентированный европейскими стандартами энергосбережения. Если его не выключить, Mac спустя несколько часов обычного сна сбрасывает данные из оперативной памяти на диск и полностью обесточивает ОЗУ.
+sudo pmset powernap 0 — отключает функцию Power Nap. С ней Mac во сне периодически просыпается, чтобы проверить почту, обновить заметки, синхронизировать iCloud или сделать резервную копию Time Machine.
+sudo pmset standby 0 — отключает стандартный режим гибернации (Standby). Когда он включён, Mac после долгого простоя во сне записывает состояние системы на SSD и отключает питание оперативной памяти для экономии заряда (из-за чего выход из сна занимает чуть больше времени).
+sudo pmset proximitywake 0 — запрещает Mac просыпаться, когда рядом с ним находятся ваши другие устройства Apple (например, iPhone или Apple Watch) с тем же Apple ID.
+sudo pmset tcpkeepalive 0 — отключает поддержание активных сетевых соединений (TCP) во время сна. Без этого параметра Mac не будет реагировать на входящие сетевые запросы и push-уведомления.
+
+В MacPro7,1 нет autopoweroff, вероятно этот параметр есть только у устройств: работающих от аккумулятора.
+
+Подробнее:
+    https://eclecticlight.co/2017/01/20/power-management-in-detail-using-pmset/
+
+
+Интересные заметки по pmset также еть здесь:
+    https://github.com/zearp/Nucintosh
+
+sudo pmset hibernatemode 0
+sudo pmset womp 0
+
+womp - это функция Wake on LAN, которая отключена в BIOS, поскольку (судя по опыту других пользователей) она может вызывать проблемы. Я никогда не использую WOL, если вы используете WOL, попробуйте включить её в BIOS и оставьте этот параметр включенным. Возможно, проблемы были вызваны ошибками, которые до сих пор не исправлены. Дайте мне знать, работает это или нет.
+hibernatemode - в ходе моих тестов иногда значение параметра Hibernate устанавливается на 3. Возможно, гибернацию можно заставить работать с помощью HibernationFixup , но я этого не проверял. Обычный режим сна меня устраивает.
+
+При отключенном режиме гибернации вы можете удалить файл образа спящего режима и создать на его месте пустую папку, чтобы macOS не смогла создать его снова. Это сэкономит место и является необязательным.
+sudo rm /var/vm/sleepimage
+sudo mkdir /var/vm/sleepimage
+
+
+
+---------------------
+
+
+
+Модифицированная версия OpenCore, которая, вроде как, не вносит никаких изменений в Windows:
+https://github.com/wjz304/OpenCore_NO_ACPI_Build
+
+Я попробовал ее и нашел 1 недостаток:
+При выполнении ResetNVRAM из меню OpenCore - компьютер зависает и сброс NVRAM, похоже, не срабатывает
+
+
+
+
+---------------------
+
+
+
+
+Финальные штрихи:
+https://dortania.github.io/OpenCore-Post-Install/cosmetic/verbose.html#macos-decluttering
+
+AppleDebug False
+NVRAM -> Add -> 7C436110-AB2A-4BBB-A880-FE41995C9F82
+    удалить аргумент -v
+
+Misc -> Debug -> Target
+    1
+
+https://dortania.github.io/OpenCore-Post-Install/cosmetic/gui.html#setting-up-opencore-s-gui
+
+Misc -> Boot -> PickerMode
+    External
+Misc -> Boot -> PickerAttributes
+    17
+Misc -> Boot -> PickerVariant
+    Acidanthera\GoldenGate
+
+UEFI -> Drivers
+    добавить OpenCanopy.efi
+
+Скачать репозиторий https://github.com/acidanthera/OcBinaryData и папку Resources добавить в папку EFI
+
+
+
+
+
+---------------------
+
+
+
+Бенчмарки
+https://applelife.ru/threads/benchmarki-dlja-macos-benchmarks.2971453/
+
+
+
+https://github.com/elieserme/hackintosh
