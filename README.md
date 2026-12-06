@@ -10,7 +10,9 @@
     - [Что работает или не работает в macOS](#что-работает-или-не-работает-в-macos)
     - [Что не проверено](#что-не-проверено)
   - [🔨 Какие кексты использовались](#-какие-кексты-использовались)
+  - [🛠️ Какие SSDT использовались](#️-какие-ssdt-использовались)
   - [А также...](#а-также)
+  - [Благодарности](#благодарности)
 
 
 ## 🧮 Краткие итоги
@@ -40,7 +42,7 @@
   - WD Black SN730 1TB - SSD NVMe (WDC PC SN730 SDBQNTY-1T00-1001)
   - 2 Western Digital HDD
 - Кулер
-  - [ID-Cooling SE 224 XT Black](http://en.idcooling.com/product/detail?id=210&name=SE-224-XT%20BLACK)
+  - [ID-Cooling SE 224 XT Black](https://idcooling.com/product/detail?id=210&name=SE-224-XT%20BLACK)
 - Блок питания
   - Be Quiet 600W
 
@@ -95,7 +97,7 @@
 | FeatureUnlock | [acidanthera](https://github.com/acidanthera/FeatureUnlock) | Для разблокировки функций экосистемы Apple, которые официально заблокированы на старых моделях Mac и многих конфигурациях Хакинтоша. Хотя, поскольку у меня нет устройств iOS и в системе указан современный SMBIOS - наверное мне этот кекст не нужен |
 | NVMeFix | [acidanthera](https://github.com/acidanthera/NVMeFix) | Для исправления управления питанием и повышения совместимости сторонних NVMe SSD-накопителей в macOS. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
 | RestrictEvents | [acidanthera](https://github.com/acidanthera/RestrictEvents) | Для блокировки системных уведомлений и процессов macOS, вызывающих ошибки на нестандартном железе, а также для подмены информации о процессоре и получения обновлений |
-| USBPorts | [corpnewt](https://github.com/corpnewt/USBMap) | Индивидуально сгенерированный кекст, который описывает точную карту 15 USB-портов выбранных мной при настройке конкретной материнской платы для macOS и отключающий работу всех прочих USB-портов в macOS. В принципе система запускается и с [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll) но с ним некорректно работает сон |
+| USBPorts | [corpnewt](https://github.com/corpnewt/USBMap) | Индивидуально сгенерированный кекст, который описывает точную карту 15 USB-портов выбранных мной при настройке конкретной материнской платы для macOS и отключающий работу всех прочих USB-портов в macOS. В принципе система запускается и с [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll) но с ним некорректно работает сон. Изначально я пытался создать карту 15 USB с помощью утилиты [USBToolBox от @laobamac](https://github.com/laobamac/USBToolBox), но эта утилита на данном компьютере почему-то выдавала странное поведение и при подключении флешки к 1 из портов USB 3.0 показывала, что флешка подключена к порту USB 2.0 тому же, к которому сейчас подключена клавиатура. Поэтому я отказался от использования USBToolBox и сначала запускал macOS с [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll) поа не настроил карту 15 USB портов с помощью [USBMap](https://github.com/corpnewt/USBMap) в работающей macOS |
 | XHCI-unsupported | [kaoskinkae](https://github.com/kaoskinkae/USBInjectAll) | Заставляет стандартный USB-драйвер macOS (AppleUSBXHCIPCI) распознавать USB 3.0 контроллеры, не имеющие нативной поддержки от Apple |
 | iBridged | [Carnations-Botanica](https://github.com/Carnations-Botanica/iBridged) | Для восстановления работы стандартных [OTA-обновлений macOS ("по воздуху")](https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/S_System_Updates/OTA_Updates.md) на Хакинтошах с профилями SMBIOS от Mac с чипом безопасности Apple T2. [На macOS 14.4+](https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/W_Workarounds/macOS14.4.md) перед установкой или обновлением macOS, чтобы новая версия macOS установилась, нужно в конфиге в пункте [SecureBootModel ставить значение Disabled](https://github.com/perez987/Apple-Secure-Boot-and-Vault-with-OpenCore), а потом после установки обновления или новой версии macOS - возвращать значение Default у параметра SecureBootModel в конфиге. iBridged.kext как раз решает эту проблему и с его использованием можно не трогать SecureBootModel при обновлении/установки macOS |
 | WhateverGreen | [Carnations-Botanica](https://github.com/Carnations-Botanica/WhateverGreen) | Для корректной инициализации, стабильной работы и исправления графических артефактов видеокарт (AMD, Intel, NVIDIA) в macOS. *Хотя, вроде бы, и без этого кекста система работает без проблем*. Я использую немного модифицированную версию этого кекста, потому что оригинальный кекст от acidanthera не работает (macOS не запускается) в паре с кекстом iBridged. В репозитории с этим кекстом WhateverGreen нет скомпилированных версий и раздела issues там тоже нет, поэтому я сам скомпилировал этот кекст и опубликовал его [в разделе issues репозитория iBridged](https://github.com/Carnations-Botanica/iBridged/issues/5) |
@@ -107,8 +109,28 @@
 | SMCSuperIO | [acidanthera](https://github.com/acidanthera/VirtualSMC) | Информация с датчиков оборудования. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
 | SMCRadeonSensors | [chefkiss/AppleHax](https://git.chefkiss.dev/AppleHax/SMCRadeonSensors) | Информация с датчиков видеокарты. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
 
+## 🛠️ Какие SSDT использовались
+
+| Название | Разработчик + ссылка | Примечания |
+| - | - | - |
+| SSDT-PLUG-ALT | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-PLUG-DRTNIA.aml) | Для включения нативного управления питанием процессора (XCPM) на современных платформах Intel (12-го поколения Alder Lake, 13-го Raptor Lake, 14-го и новее), где ядра в ACPI материнской платы объявлены как обычные устройства (Device), а не как процессорные объекты (Processor) |
+| SSDT-EC-USBX-DESKTOP | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-EC-USBX-DESKTOP.aml) | Для корректной загрузки macOS Catalina (10.15) и новее за счет создания фейкового встроенного контроллера (Embedded Controller), а также для правильного управления питанием и током USB-портов |
+| SSDT-AWAC | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-AWAC.aml) | Для отключения новых системных часов AWAC и принудительного включения классических часов реального времени (RTC), без которых macOS не может загрузиться и зависает на раннем этапе запуска |
+| SSDT-RHUB | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-RHUB.aml) | Для принудительного сброса и переинициализации корневых USB-хабов (Root Hub) материнской платы в macOS, чтобы система смогла заново обнаружить все физические USB-порты |
+| SSDT-SBUS-MCHC | Сгенерировал в [SSDTTime](https://github.com/corpnewt/ssdttime) | Для корректной инициализации контроллера системной шины управления (SMBus) и контроллера памяти (MCHC) в macOS. Подробнее информация об этом [от @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/01_Adding_missing_Devices_and_enabling_Features/System_Management_Bus_and_Memory_Controller_(SSDT-SBUS-MCHC)/README.md) и [от dortania](https://dortania.github.io/Getting-Started-With-ACPI/Universal/smbus-methods/manual.html#edits-to-the-sample-ssdt). *Хотя, вроде бы, и без этого SSDT система работает без проблем* |
+| SSDT-HPET | Сгенерировал в [SSDTTime](https://github.com/corpnewt/ssdttime) | Для исправления конфликтов прерываний (IRQ) и принудительного включения высокоточного таймера событий (HPET) в macOS, от которого зависит работа встроенного звука, USB-портов и системных шин. *Хотя, вроде бы, и без этого SSDT система работает без проблем* |
+| SSDT-DMAR | вручную по [шаблону от @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/00_ACPI/ACPI_Dropping_Tables) | (в связке с блокировкой штатной таблицы DMAR) нужно для исправления работы технологии Intel VT-d (IOMMU) в macOS, чтобы завести сетевые контроллеры Intel, Thunderbolt и устранить паники ядра при включенной виртуализации ввода-вывода. Подробнее информация об этом [от @Stick-Study](https://github.com/Stick-Study/Universal-EFI-for-Intel-Hybrid-Architecture/wiki/AppleVTD_English#fixing-the-dmar-table) или [от olarila](https://olarila.com/topic/39728-how-to-extract-and-edit-dmar-table-on-hackintosh/) или [от elitemacx86](https://elitemacx86.com/threads/how-to-fix-dmar-table-on-macos-memory-mapping.964/) |
+| SSDT-DMAC | вручную по [шаблону от @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/01_Adding_missing_Devices_and_enabling_Features/DMA_Controller_(SSDT-DMAC)) | Для добавления в ACPI описания классического контроллера прямого доступа к памяти (DMAC, идентификатор PNP0200) на шину LPCB, чтобы приблизить структуру устройств системы к настоящим компьютерам Mac. *Хотя, вроде бы, и без этого SSDT система работает без проблем* |
+| SSDT-VEGA | вручную по [шаблону от @perez987](https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore) | Для корректной инициализации видеокарты, вывода звука по HDMI/DisplayPort и управления энергопотреблением (PowerPlay) в macOS. Мне это помогло исправить проблему, когда macOS иногда запускалась с черным экраном (как-будто выключенным). Эту проблему можно исправить также с помощью SSDT-BRG0 из того же репозитория с инструкцией |
+
+- Если я правильно понял по структуре дизассемблированного кода - `SSDT-USBW` не нужен, если используется SSDT-EC-USBX, потому что в SSDT-EC-USBX уже есть все то, что есть в SSDT-USBW
+
 ## А также...
 
 - в macOS 14 Sonoma и более старых версий macOS - Wifi с помощью [AirportItlwm.kext](https://github.com/OpenIntelWireless/itlwm) будет работать без [OCLP](https://github.com/dortania/OpenCore-Legacy-Patcher/), но время идет и скоро эта версия macOS не будет считаться современной, поэтому я решил поставить macOS 15, т.к. она новее и есть уже стабильные версии
 - отсутствие AirDrop не проблема, вместо него можно использовать [LocalSend](https://localsend.org/) или [Blip](https://blip.net/) или аналоги
 - у меня нет и не было iOS устройств - работа iMassage и FaceTime для меня не имеет никакого значения, я ими не пользуюсь
+
+## Благодарности
+
+Благодарности стоит адресовать абсолютно всем, кто причастен к становлению темы хакинтош, чьи инструкции я читал и чьи кексты, драйвера и прочие файлы я скачивал. Подробно и немного беспорядочно об этом можно узнать в файле с [черновыми заметками](./draft_notes.txt)
