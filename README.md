@@ -4,7 +4,7 @@
 
 - [Мой хакинтош (репозиторий еще в процессе добавления информации)](#мой-хакинтош-репозиторий-еще-в-процессе-добавления-информации)
   - [🧮 Краткие итоги](#-краткие-итоги)
-  - [💻 Комплектующие ПК](#-комплектующие-пк)
+  - [🖥️ Комплектующие ПК](#️-комплектующие-пк)
     - [Подробно о железе](#подробно-о-железе)
   - [📊 Что протестировано](#-что-протестировано)
     - [Операционные системы](#операционные-системы)
@@ -12,6 +12,10 @@
     - [Что не проверено](#что-не-проверено)
   - [🔨 Какие кексты использовались](#-какие-кексты-использовались)
   - [🛠️ Какие SSDT использовались](#️-какие-ssdt-использовались)
+  - [⚙️ Настройки BIOS/UEFI](#️-настройки-biosuefi)
+  - [📊 Результаты тестирования в бенчмарках](#-результаты-тестирования-в-бенчмарках)
+  - [Настройки конфига](#настройки-конфига)
+  - [Что я делал](#что-я-делал)
   - [А также...](#а-также)
   - [Благодарности](#благодарности)
 
@@ -22,7 +26,7 @@
 
 Но мне не понравилось сколько времени пришлось потратить на его достижение и выяснение всех подводных камней (нюансов настройки) хакитоша.
 
-## 💻 Комплектующие ПК
+## 🖥️ Комплектующие ПК
 
 - Материнская плата
   - [MSI MAG Z690 Tomahawk WIFI](https://www.msi.com/Motherboard/MAG-Z690-TOMAHAWK-WIFI)
@@ -33,11 +37,14 @@
     - Беспроводная сеть: Intel AX211 - Wi-Fi 6E + Bluetooth 5.3
 - Процессор
   - [Intel Core i7-14700](https://www.intel.com/content/www/us/en/products/sku/236781/intel-core-i7-processor-14700-33m-cache-up-to-5-40-ghz/specifications.html)
+    - Raptor Lake-R
     - 20 ядер - 28 потоков
 - ОЗУ
   - 2 x [32 GB DDR5 6000 MHz Corsair CMK64GX5M2B6000C36](https://www.corsair.com/us/en/p/memory/cmk64gx5m2b6000c30/w_608)
 - Видеокарта
   - [PowerColor AMD Radeon RX 6600](https://www.powercolor.com/product-detail23.htm)
+    - Название графического процессора: Navi 23
+    - Архитектура: RDNA2
 - Накопители
   - WD Black SN850 1TB - SSD NVMe (WDS100T1X0E-00AFY0)
   - Samsung PM9A1 1TB - SSD NVMe (SAMSUNG MZVL21T0HCLR-00B00)
@@ -74,11 +81,13 @@
 
 ### Что работает или не работает в macOS
 
+SMBIOS: [MacPro7,1](https://everymac.com/systems/apple/mac_pro/specs/mac-pro-12-core-3.3-xeon-w-silver-tower-workstation-2019-specs.html)
+
 | Компонент | Статус | Примечания |
 | - | - | - |
 | USB 2.0 / USB 3.0 | ✅ Работает | Сначала использовал [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll), а потом настроил 15 портов через утилиту [USBMap от corpnewt](https://github.com/corpnewt/USBMap) |
-| Сон | ✅ Работает | С помощью грамотно настроенной карте USB + SSDT-EC-USBX-DESKTOP.aml + SSDT-RHUB.aml + патч "Disable RTC wake scheduling" |
-| Аудио | ✅ Работает | ALC4080 работает через шину USB и ему не нужны никакие кексты |
+| Сон и пробуждение | ✅ Работает | С помощью грамотно настроенной карте USB + SSDT-EC-USBX-DESKTOP.aml + SSDT-RHUB.aml + патч "Disable RTC wake scheduling" |
+| Аудио | ✅ Работает | ALC4080 работает через шину USB и ему не нужны никакие кексты (ни AppleALC ни VoodooHDA) |
 | LAN / Ethernet | ✅ Работает | В итоге использую [AppleIGC.kext от dr0pmead](https://github.com/dr0pmead/AppleIGC) потому что этот кекст работает с включенным AppleVTD |
 | WiFi | ✅ Работает | В итоге использую [ForbiddenItlwm.kext](https://github.com/retropineaple/ForbiddenItlwm) |
 | Bluetooth | ⚠️ Работает частично | Пока что использую [ForbiddenItlwm.kext](https://github.com/retropineaple/ForbiddenItlwm), но бывают моменты когда Bluetooth перестает работать и помогает только перезагрузка ПК |
@@ -87,13 +96,17 @@
 | Аппаратное ускорение H.264, HEVC | ✅ Работает | Моя видеокарта AMD Radeon RX 6600 работает и без каких-либо кекстов, но я все равно на всякий случай добавил [WhateverGreen.kext от Carnations-Botanica](https://github.com/Carnations-Botanica/WhateverGreen) |
 | Обновление macOS | ✅ Работает | Я использую [iBridged.kext](https://github.com/Carnations-Botanica/iBridged) и без проблем обновился с macOS 15.8.3 на macOS 26.7.3 без редактирования конфига перед обновлением |
 | Датчики оборудования | ✅ Работает | SMCProcessor.kext + SMCSuperIO.kext + SMCRadeonSensors.kext |
+| AppleVTD | ✅ Работает | в связке с блокировкой штатной таблицы DMAR и добавлением SSDT-DMAR с исправленными путями для своей платформы |
 
 - очевидно, все что будет подключено по USB - также будет работать, потому то я корректно выполнил настройку USB
+- графическое ядро, встроенное в процессор Intel - отключено аргументом загрузки `-wegnoigpu` и оно не работает в macOS, но работает в Windows
+  - уже есть кексты (такие как [WhateverXe от @b00t0x](https://github.com/b00t0x/WhateverXe) или [WhateverXe от @macintelk](https://github.com/macintelk/WhateverXe) или [WhateverXe от @retropineaple](https://github.com/retropineaple/WhateverXe) или [WTLIntelGfx от @watchthelight-labs](https://github.com/watchthelight-labs/WTLIntelGfx)), которые позволяют включить работу встроенной графики Intel, но, как я понял, с их помощью не получится заставить работать Intel iGPU как вторую видеокарту для помощи в кодировании/декодировании и замаскировать хакинтош вместо MacPro на iMac
 
 ### Что не проверено
 
 - iMessage, Continuity, Handoff, Universal Clipboard и прочее связанное с iOS - потому что у меня нет ни iPhone ни iPad
 - DRM (Apple TV+, Netflix 4K) - я не смотрю фильмы в Apple TV и Netflix
+- звук через HDMI и DisplayPort - в моих мониторах нет динамиков
 
 ## 🔨 Какие кексты использовались
 
@@ -120,6 +133,11 @@
 | SMCSuperIO | [acidanthera](https://github.com/acidanthera/VirtualSMC) | Информация с датчиков оборудования. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
 | SMCRadeonSensors | [chefkiss/AppleHax](https://git.chefkiss.dev/AppleHax/SMCRadeonSensors) | Информация с датчиков видеокарты. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
 
+- графическое ускорение видеокарты у меня работает и без WhateverGreen.kext, но в качестве эксперимента я пробовал использовать [NootRX.kext](https://github.com/ChefKissInc/NootRX) но с ним у меня macOS не запускается
+- если не нужна работа AirDrop, то вместо кекстов ля работы Bluetooth из репозитория [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) можно использовать [IntelBTUnified от @laguillo](https://github.com/laguillo/IntelBTUnified) или [IntelBTUnified от @macintelk](https://github.com/macintelk/IntelBTUnified)
+- для работы Bluetooth еще необходимо добавить в конфиг 2 "параметра" - bluetoothExternalDongleFailed и bluetoothInternalControllerInfo с данными из нулей, но в репозиториях с кекстами для Bluetooth про это, почему-то ничего не сказано
+- потенциально [IntelHybridCores.kext](https://github.com/rodgod-rr/IntelHybridCores) может решить какие-то проблемы работы macOS (или создать новые проблемы) с процессорами с необычной топологией ядер. Я попробовал этот кекст и не заметил каких-то изменений. Наверное это актуально на мобильных системах, чтобы более грамотно использовать заряд аккумулятора и я вернулся на использование CpuTopologyRebuild.kext
+
 ## 🛠️ Какие SSDT использовались
 
 | Название | Разработчик + ссылка | Примечания |
@@ -134,7 +152,30 @@
 | SSDT-DMAC | вручную по [шаблону от @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/01_Adding_missing_Devices_and_enabling_Features/DMA_Controller_(SSDT-DMAC)) | Для добавления в ACPI описания классического контроллера прямого доступа к памяти (DMAC, идентификатор PNP0200) на шину LPCB, чтобы приблизить структуру устройств системы к настоящим компьютерам Mac. *Хотя, вроде бы, и без этого SSDT система работает без проблем* |
 | SSDT-VEGA | вручную по [шаблону от @perez987](https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore) | Для корректной инициализации видеокарты, вывода звука по HDMI/DisplayPort и управления энергопотреблением (PowerPlay) в macOS. Мне это помогло исправить проблему, когда macOS иногда запускалась с черным экраном (как-будто выключенным). Эту проблему можно исправить также с помощью SSDT-BRG0 из того же репозитория с инструкцией |
 
-- Если я правильно понял по структуре дизассемблированного кода - `SSDT-USBW` не нужен, если используется SSDT-EC-USBX, потому что в SSDT-EC-USBX уже есть все то, что есть в SSDT-USBW
+## ⚙️ Настройки BIOS/UEFI
+
+По сравнению с стандартными настройками BIOS/UEFI я внес в него такие изменения:
+- Fast Boot: Disabled
+- CFG Lock: Disabled
+- Re-Size BAT Support: Enabled
+- Short Duration Power Limit: 250
+- Long Duration Power Limit: 180
+- XMP Profile: тот, что дает 6000 MHz
+
+Остальные настройки я не трогал и многие параметры в нем и так уже включены (например Hyper Threading, STAT Mode: AHCI, EHCI/XHCI Hand-off и прочее)
+
+## 📊 Результаты тестирования в бенчмарках
+
+В [отдельном файле](./benchmarks_RU.md)
+
+## Настройки конфига
+
+В [отдельном файле](./efi_config_RU.md)
+
+## Что я делал
+
+В [отдельном файле](./what_I_did_RU.md)
+
 
 ## А также...
 
