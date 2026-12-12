@@ -1,216 +1,216 @@
-# Мой хакинтош (репозиторий еще в процессе добавления информации)
+# My Hackintosh
 
-Язык: Русский | [English](README.md)
+Language: [Русский](./README_RU.md) | English
 
-- [Мой хакинтош (репозиторий еще в процессе добавления информации)](#мой-хакинтош-репозиторий-еще-в-процессе-добавления-информации)
-  - [🧮 Краткие итоги](#-краткие-итоги)
-  - [🖥️ Комплектующие ПК](#️-комплектующие-пк)
-    - [Подробно о железе](#подробно-о-железе)
-  - [📊 Что протестировано](#-что-протестировано)
-    - [Операционные системы](#операционные-системы)
-    - [Что работает или не работает в macOS](#что-работает-или-не-работает-в-macos)
-    - [Что не проверено](#что-не-проверено)
-  - [🔨 Какие кексты использовались](#-какие-кексты-использовались)
-  - [🛠️ Какие SSDT использовались](#️-какие-ssdt-использовались)
-  - [⚙️ Настройки BIOS/UEFI](#️-настройки-biosuefi)
-  - [📊 Результаты тестирования в бенчмарках](#-результаты-тестирования-в-бенчмарках)
-  - [Настройки конфига](#настройки-конфига)
-  - [Что я делал](#что-я-делал)
-  - [С чего начать вам](#с-чего-начать-вам)
-    - [Если у вас точно такие-же комплектующие как у меня](#если-у-вас-точно-такие-же-комплектующие-как-у-меня)
-    - [Если у вас другие комплектующие](#если-у-вас-другие-комплектующие)
-  - [А также...](#а-также)
-  - [Благодарности](#благодарности)
+- [My Hackintosh](#my-hackintosh)
+  - [🧮 Quick Summary](#-quick-summary)
+  - [🖥️ PC Hardware](#️-pc-hardware)
+    - [Hardware Details](#hardware-details)
+  - [📊 What has been tested](#-what-has-been-tested)
+    - [Operating Systems](#operating-systems)
+    - [What works or doesn't work in macOS](#what-works-or-doesnt-work-in-macos)
+    - [What hasn't been tested](#what-hasnt-been-tested)
+  - [🔨 Which Kexts were used](#-which-kexts-were-used)
+  - [🛠️ Which SSDTs were used](#️-which-ssdts-were-used)
+  - [⚙️ BIOS/UEFI Settings](#️-biosuefi-settings)
+  - [📊 Benchmark test results](#-benchmark-test-results)
+  - [Config settings](#config-settings)
+  - [What I did](#what-i-did)
+  - [Where to start for you](#where-to-start-for-you)
+    - [If you have the exact same hardware as mine](#if-you-have-the-exact-same-hardware-as-mine)
+    - [If you have different hardware](#if-you-have-different-hardware)
+  - [Also...](#also)
+  - [Credits](#credits)
 
 
-## 🧮 Краткие итоги
+## 🧮 Quick Summary
 
-Итоговый результат мне понравился.
+I liked the final result.
 
-Но мне не понравилось сколько времени пришлось потратить на его достижение и выяснение всех подводных камней (нюансов настройки) хакитоша.
+However, I didn't like how much time I had to spend achieving it and figuring out all the pitfalls (configuration nuances) of Hackintosh.
 
-## 🖥️ Комплектующие ПК
+## 🖥️ PC Hardware
 
-- Материнская плата
+- Motherboard
   - [MSI MAG Z690 Tomahawk WIFI](https://www.msi.com/Motherboard/MAG-Z690-TOMAHAWK-WIFI)
-    - Чипсет: Intel Z690
-    - Сокет: LGA 1700
-    - Аудио кодек: Realtek ALC4080
-    - Проводная сеть: Intel I225-V 2.5Gbps LAN controller
-    - Беспроводная сеть: Intel AX211 - Wi-Fi 6E + Bluetooth 5.3
-- Процессор
+    - Chipset: Intel Z690
+    - Socket: LGA 1700
+    - Audio codec: Realtek ALC4080
+    - Wired network: Intel I225-V 2.5Gbps LAN controller
+    - Wireless network: Intel AX211 - Wi-Fi 6E + Bluetooth 5.3
+- Processor
   - [Intel Core i7-14700](https://www.intel.com/content/www/us/en/products/sku/236781/intel-core-i7-processor-14700-33m-cache-up-to-5-40-ghz/specifications.html)
     - Raptor Lake-R
-    - 20 ядер - 28 потоков
-- ОЗУ
+    - 20 cores - 28 threads
+- RAM
   - 2 x [32 GB DDR5 6000 MHz Corsair CMK64GX5M2B6000C36](https://www.corsair.com/us/en/p/memory/cmk64gx5m2b6000c30/w_608)
-- Видеокарта
+- Graphics Card
   - [PowerColor AMD Radeon RX 6600](https://www.powercolor.com/product-detail23.htm)
-    - Название графического процессора: Navi 23
-    - Архитектура: RDNA2
-- Накопители
-  - WD Black SN850 1TB - SSD NVMe (WDS100T1X0E-00AFY0)
-  - Samsung PM9A1 1TB - SSD NVMe (SAMSUNG MZVL21T0HCLR-00B00)
-  - WD Black SN730 1TB - SSD NVMe (WDC PC SN730 SDBQNTY-1T00-1001)
-  - 2 Western Digital HDD
-- Кулер
+    - GPU name: Navi 23
+    - Architecture: RDNA2
+- Storage
+  - WD Black SN850 1TB - NVMe SSD (WDS100T1X0E-00AFY0)
+  - Samsung PM9A1 1TB - NVMe SSD (SAMSUNG MZVL21T0HCLR-00B00)
+  - WD Black SN730 1TB - NVMe SSD (WDC PC SN730 SDBQNTY-1T00-1001)
+  - 2 Western Digital HDDs
+- Cooler
   - [ID-Cooling SE 224 XT Black](https://idcooling.com/product/detail?id=210&name=SE-224-XT%20BLACK)
-- Блок питания
+- Power Supply
   - Be Quiet 600W
-- Мониторы
-  - Digma (1920x1080) - через HDMI
-  - HP Z23n (1920x1080) - через DisplayPort
+- Monitors
+  - Digma (1920x1080) - via HDMI
+  - HP Z23n (1920x1080) - via DisplayPort
 
-### Подробно о железе
+### Hardware Details
 
-[Здесь](https://github.com/Drovosek01/hackintosh-lga1700-raptor-lake-i7-14700-msi-z690-tomahawk/releases/tag/computer-hardware-data) я сохранил архив с отчетом из AIDA64 (на английском и русском) и извлеченные данные ACPI - DSDT и SSDT файлы разными способами.
+[Here](https://github.com/Drovosek01/hackintosh-lga1700-raptor-lake-i7-14700-msi-z690-tomahawk/releases/tag/computer-hardware-data) I saved an archive with an AIDA64 report (in English and Russian) and extracted ACPI data — DSDT and SSDT files obtained in different ways.
 
-По информации из файлов из этого архива вы сможете более подробно проанализировать комплектующие компьютера.
+Using the information from the files in this archive, you can analyze the computer components in more detail.
 
-## 📊 Что протестировано
+## 📊 What has been tested
 
-### Операционные системы
+### Operating Systems
 
-Работают на компьютере:
+Working on the computer:
 - macOS
   - macOS Tahoe 26.7.3
   - macOS Sequoia 15.8.3
 - Windows
   - Windows 11 Pro 26H2
 
-У меня нет iPhone, но есть Macbook Air на M1. Я не заядлый "яблочный пользователь" и, вероятно, не знаю каких-то фишек экосистемы Apple. Что знал и что могло не работать из-за особенностей настройки хакинтоша - я протестировал.
+I don't have an iPhone, but I do have an M1 MacBook Air. I'm not a die-hard "Apple user" and probably don't know some Apple ecosystem features. Whatever I knew and whatever might not work due to Hackintosh configuration quirks — I tested.
 
-Также здесь есть интересный чек лист, если будете проверять работу своего хакинтош - https://chriswayg.gitbook.io/opencore-visual-beginners-guide/step-by-step/hackintosh-checklist
+There is also an interesting checklist here if you're going to check how your Hackintosh works - https://chriswayg.gitbook.io/opencore-visual-beginners-guide/step-by-step/hackintosh-checklist
 
-### Что работает или не работает в macOS
+### What works or doesn't work in macOS
 
 SMBIOS: [MacPro7,1](https://everymac.com/systems/apple/mac_pro/specs/mac-pro-12-core-3.3-xeon-w-silver-tower-workstation-2019-specs.html)
 
-| Компонент | Статус | Примечания |
+| Component | Status | Notes |
 | - | - | - |
-| USB 2.0 / USB 3.0 | ✅ Работает | Сначала использовал [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll), а потом настроил 15 портов через утилиту [USBMap от corpnewt](https://github.com/corpnewt/USBMap) |
-| Сон и пробуждение | ✅ Работает | С помощью грамотно настроенной карте USB + SSDT-EC-USBX-DESKTOP.aml + SSDT-RHUB.aml + патч "Disable RTC wake scheduling" |
-| Аудио | ✅ Работает | ALC4080 работает через шину USB и ему не нужны никакие кексты (ни AppleALC ни VoodooHDA) |
-| LAN / Ethernet | ✅ Работает | В итоге использую [AppleIGC.kext от dr0pmead](https://github.com/dr0pmead/AppleIGC) потому что этот кекст работает с включенным AppleVTD |
-| WiFi | ✅ Работает | В итоге использую [ForbiddenItlwm.kext](https://github.com/retropineaple/ForbiddenItlwm) |
-| Bluetooth | ⚠️ Работает частично | Пока что использую [ForbiddenItlwm.kext](https://github.com/retropineaple/ForbiddenItlwm), но бывают моменты когда Bluetooth перестает работать и помогает только перезагрузка ПК |
-| Управление питанием | ✅ Работает | SSDT-PLUG-ALT.aml + CpuTopologyRebuild.kext + CPUFriend.kext + кастомный CPUFriendDataProvider.kext от @Vandroiy. В IntelPowerGadget частота процессора "гуляет" между 700 МГц и 5,3 ГГц - SpeedStep, HWP и прочие технологии, вероятно, работают без проблем |
-| AirDrop | ⚠️ Работает частично | Пока что использую [ForbiddenItlwm.kext](https://github.com/retropineaple/ForbiddenItlwm), но бывают моменты когда Bluetooth перестает работать и помогает только перезагрузка ПК и без работающего Bluetooth не работает и AirDrop |
-| Аппаратное ускорение H.264, HEVC | ✅ Работает | Моя видеокарта AMD Radeon RX 6600 работает и без каких-либо кекстов, но я все равно на всякий случай добавил [WhateverGreen.kext от Carnations-Botanica](https://github.com/Carnations-Botanica/WhateverGreen) |
-| Обновление macOS | ✅ Работает | Я использую [iBridged.kext](https://github.com/Carnations-Botanica/iBridged) и без проблем обновился с macOS 15.8.3 на macOS 26.7.3 без редактирования конфига перед обновлением |
-| Датчики оборудования | ✅ Работает | SMCProcessor.kext + SMCSuperIO.kext + SMCRadeonSensors.kext |
-| AppleVTD | ✅ Работает | в связке с блокировкой штатной таблицы DMAR и добавлением SSDT-DMAR с исправленными путями для своей платформы |
+| USB 2.0 / USB 3.0 | ✅ Working | First I used [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll), and then configured 15 ports using the [USBMap utility by corpnewt](https://github.com/corpnewt/USBMap) |
+| Sleep and Wake | ✅ Working | With a properly configured USB map + SSDT-EC-USBX-DESKTOP.aml + SSDT-RHUB.aml + the "Disable RTC wake scheduling" patch |
+| Audio | ✅ Working | ALC4080 works over the USB bus and doesn't need any kexts (neither AppleALC nor VoodooHDA) |
+| LAN / Ethernet | ✅ Working | In the end I use [AppleIGC.kext by dr0pmead](https://github.com/dr0pmead/AppleIGC) because this kext works with AppleVTD enabled |
+| WiFi | ✅ Working | In the end I use [ForbiddenItlwm.kext](https://github.com/retropineaple/ForbiddenItlwm) |
+| Bluetooth | ⚠️ Partially working | For now I use [ForbiddenItlwm.kext](https://github.com/retropineaple/ForbiddenItlwm), but there are times when Bluetooth stops working and only a PC reboot helps |
+| Power Management | ✅ Working | SSDT-PLUG-ALT.aml + CpuTopologyRebuild.kext + CPUFriend.kext + custom CPUFriendDataProvider.kext by @Vandroiy. In IntelPowerGadget, CPU frequency "floats" between 700 MHz and 5.3 GHz — SpeedStep, HWP, and other technologies probably work without issues |
+| AirDrop | ⚠️ Partially working | For now I use [ForbiddenItlwm.kext](https://github.com/retropineaple/ForbiddenItlwm), but there are times when Bluetooth stops working and only a PC reboot helps, and without working Bluetooth AirDrop doesn't work either |
+| Hardware Acceleration H.264, HEVC | ✅ Working | My AMD Radeon RX 6600 graphics card works even without any kexts, but I still added [WhateverGreen.kext by Carnations-Botanica](https://github.com/Carnations-Botanica/WhateverGreen) just in case |
+| macOS Updates | ✅ Working | I use [iBridged.kext](https://github.com/Carnations-Botanica/iBridged) and updated smoothly from macOS 15.8.3 to macOS 26.7.3 without editing the config before updating |
+| Hardware Sensors | ✅ Working | SMCProcessor.kext + SMCSuperIO.kext + SMCRadeonSensors.kext |
+| AppleVTD | ✅ Working | paired with blocking the stock DMAR table and adding SSDT-DMAR with fixed paths for my platform |
 
-- очевидно, все что будет подключено по USB - также будет работать, потому то я корректно выполнил настройку USB
-- графическое ядро, встроенное в процессор Intel - отключено аргументом загрузки `-wegnoigpu` и оно не работает в macOS, но работает в Windows
-  - уже есть кексты (такие как [WhateverXe от @b00t0x](https://github.com/b00t0x/WhateverXe) или [WhateverXe от @macintelk](https://github.com/macintelk/WhateverXe) или [WhateverXe от @retropineaple](https://github.com/retropineaple/WhateverXe) или [WTLIntelGfx от @watchthelight-labs](https://github.com/watchthelight-labs/WTLIntelGfx)), которые позволяют включить работу встроенной графики Intel, но, как я понял, с их помощью не получится заставить работать Intel iGPU как вторую видеокарту для помощи в кодировании/декодировании и замаскировать хакинтош вместо MacPro на iMac
+- obviously, anything connected via USB will also work, because I properly configured USB
+- the integrated graphics core in the Intel processor is disabled via the `-wegnoigpu` boot argument and does not work in macOS, though it works in Windows
+  - there are already kexts (such as [WhateverXe by @b00t0x](https://github.com/b00t0x/WhateverXe) or [WhateverXe by @macintelk](https://github.com/macintelk/WhateverXe) or [WhateverXe by @retropineaple](https://github.com/retropineaple/WhateverXe) or [WTLIntelGfx by @watchthelight-labs](https://github.com/watchthelight-labs/WTLIntelGfx)) that allow enabling Intel integrated graphics, but as I understand it, they won't let you make the Intel iGPU work as a second GPU to help with encoding/decoding and spoof the Hackintosh as an iMac instead of MacPro
 
-### Что не проверено
+### What hasn't been tested
 
-- iMessage, Continuity, Handoff, Universal Clipboard и прочее связанное с iOS - потому что у меня нет ни iPhone ни iPad
-- DRM (Apple TV+, Netflix 4K) - я не смотрю фильмы в Apple TV и Netflix
-- звук через HDMI и DisplayPort - в моих мониторах нет динамиков
+- iMessage, Continuity, Handoff, Universal Clipboard, and other iOS-related features — because I have neither an iPhone nor an iPad
+- DRM (Apple TV+, Netflix 4K) — I don't watch movies on Apple TV and Netflix
+- audio via HDMI and DisplayPort — my monitors don't have speakers
 
-## 🔨 Какие кексты использовались
+## 🔨 Which Kexts were used
 
-| Название | Разработчик + ссылка | Примечания |
+| Name | Developer + Link | Notes |
 | - | - | - |
-| Lilu | [acidanthera](https://github.com/acidanthera/Lilu) | Основа основ |
-| VirtualSMC | [acidanthera](https://github.com/acidanthera/VirtualSMC) | Эмуляция SMC |
-| AppleIGC | [dr0pmead](https://github.com/dr0pmead/AppleIGC) | Для работы LAN/Ethernet сетевой карты Intel I225-V. Есть еще [AppleIGC.kext от @SongXiaoXi](https://github.com/SongXiaoXi/AppleIGC) но как минимум последняя v1.9 не работает с включенным AppleVTD |
-| CPUFriend | [acidanthera](https://github.com/acidanthera/CPUFriend) | + кастомный [CPUFriendDataProvider.kext](https://i.applelife.ru/2021/04/487863_CPUFriendDataProvider.kext.zip) от [@Vandroiy](https://applelife.ru/threads/frequencyvectors-cpufriend.1869656/page-15#post-937613) чтобы процессор при нагрузке мог поднимать частоту до заявленных 5,3 ГГЦ. Без этих 2х кекстов частота процессора не поднимается выше 4 ГГц судя по показаниям в IntelPowerGadget |
-| CpuTopologyRebuild | [b00t0x](https://github.com/b00t0x/CpuTopologyRebuild) | Для корректной передачи системе топологии ядер процессора |
-| CpuTscSync | [acidanthera](https://github.com/acidanthera/CpuTscSync) | Для синхронизации счетчиков тактов (TSC — Time Stamp Counter) между ядрами процессора Intel в macOS. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
-| FeatureUnlock | [acidanthera](https://github.com/acidanthera/FeatureUnlock) | Для разблокировки функций экосистемы Apple, которые официально заблокированы на старых моделях Mac и многих конфигурациях Хакинтоша. Хотя, поскольку у меня нет устройств iOS и в системе указан современный SMBIOS - наверное мне этот кекст не нужен |
-| NVMeFix | [acidanthera](https://github.com/acidanthera/NVMeFix) | Для исправления управления питанием и повышения совместимости сторонних NVMe SSD-накопителей в macOS. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
-| RestrictEvents | [acidanthera](https://github.com/acidanthera/RestrictEvents) | Для блокировки системных уведомлений и процессов macOS, вызывающих ошибки на нестандартном железе, а также для подмены информации о процессоре и получения обновлений |
-| USBPorts | [corpnewt](https://github.com/corpnewt/USBMap) | Индивидуально сгенерированный кекст, который описывает точную карту 15 USB-портов выбранных мной при настройке конкретной материнской платы для macOS и отключающий работу всех прочих USB-портов в macOS. В принципе система запускается и с [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll) но с ним некорректно работает сон. Изначально я пытался создать карту 15 USB с помощью утилиты [USBToolBox от @laobamac](https://github.com/laobamac/USBToolBox), но эта утилита на данном компьютере почему-то выдавала странное поведение и при подключении флешки к 1 из портов USB 3.0 показывала, что флешка подключена к порту USB 2.0 тому же, к которому сейчас подключена клавиатура. Поэтому я отказался от использования USBToolBox и сначала запускал macOS с [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll) поа не настроил карту 15 USB портов с помощью [USBMap](https://github.com/corpnewt/USBMap) в работающей macOS |
-| XHCI-unsupported | [kaoskinkae](https://github.com/kaoskinkae/USBInjectAll) | Заставляет стандартный USB-драйвер macOS (AppleUSBXHCIPCI) распознавать USB 3.0 контроллеры, не имеющие нативной поддержки от Apple |
-| iBridged | [Carnations-Botanica](https://github.com/Carnations-Botanica/iBridged) | Для восстановления работы стандартных [OTA-обновлений macOS ("по воздуху")](https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/S_System_Updates/OTA_Updates.md) на Хакинтошах с профилями SMBIOS от Mac с чипом безопасности Apple T2. [На macOS 14.4+](https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/W_Workarounds/macOS14.4.md) перед установкой или обновлением macOS, чтобы новая версия macOS установилась, нужно в конфиге в пункте [SecureBootModel ставить значение Disabled](https://github.com/perez987/Apple-Secure-Boot-and-Vault-with-OpenCore), а потом после установки обновления или новой версии macOS - возвращать значение Default у параметра SecureBootModel в конфиге. iBridged.kext как раз решает эту проблему и с его использованием можно не трогать SecureBootModel при обновлении/установки macOS |
-| WhateverGreen | [Carnations-Botanica](https://github.com/Carnations-Botanica/WhateverGreen) | Для корректной инициализации, стабильной работы и исправления графических артефактов видеокарт (AMD, Intel, NVIDIA) в macOS. *Хотя, вроде бы, и без этого кекста система работает без проблем*. Я использую немного модифицированную версию этого кекста, потому что оригинальный кекст от acidanthera не работает (macOS не запускается) в паре с кекстом iBridged. В репозитории с этим кекстом WhateverGreen нет скомпилированных версий и раздела issues там тоже нет, поэтому я сам скомпилировал этот кекст и опубликовал его [в разделе issues репозитория iBridged](https://github.com/Carnations-Botanica/iBridged/issues/5) |
-| ForbiddenItlwm | [retropineaple](https://github.com/retropineaple/ForbiddenItlwm) | Для работы WiFi с модулем Intel AX211 в macOS 14,15,26. Есть альтернативные кексты для работы этого Wifi модуля - [Eric-AirportItlwm от @Ersiter](https://github.com/Ersiter/Eric-AirportItlwm) или [AirportItlwm-Tahoe от @kgp-macPro](https://github.com/kgp-macPro/AirportItlwm-Tahoe) или [itlwm от @laobamac](https://github.com/laobamac/itlwm) или [itlwm от @OpenIntelWireless](https://github.com/OpenIntelWireless/itlwm) (но кексты v2.4.0 от @OpenIntelWireless работают максимум на macOS 14). Я использую ForbiddenItlwm.kext только потому что в репозитории проекта есть кексты для работы AirDrop вместе с кекстами проекта |
-| IntelBluetoothFirmware | [lshbluesky](https://github.com/lshbluesky/IntelBluetoothFirmware) | Для загрузки микропрограммы (прошивки) в модули Intel Bluetooth при старте macOS, без чего беспроводной адаптер физически не может включиться. Изначальная версия есть в репозитории [OpenIntelWireless](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) но там кекст давно не обновлялся и, если я правильно помню, в моих тестах он не заработал на macOS 15 и macOS 26, поэтому я использую кекст от @lshbluesky |
-| BlueToolFixup | [acidanthera](https://github.com/acidanthera/BrcmPatchRAM) | Для работы сторонних Bluetooth-модулей (Broadcom, Intel, Cypress и др.) в macOS 12 Monterey и новее |
-| BTLEAdvFixup | [retropineaple](https://github.com/retropineaple/ForbiddenItlwm) | Для исправления работы Bluetooth Low Energy (BLE) анонсов и функций экосистемы Apple (AirDrop, Continuity, Handoff) на сторонних беспроводных адаптерах |
-| SMCProcessor | [acidanthera](https://github.com/acidanthera/VirtualSMC) | Информация с датчиков процессора. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
-| SMCSuperIO | [acidanthera](https://github.com/acidanthera/VirtualSMC) | Информация с датчиков оборудования. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
-| SMCRadeonSensors | [chefkiss/AppleHax](https://git.chefkiss.dev/AppleHax/SMCRadeonSensors) | Информация с датчиков видеокарты. *Хотя, вроде бы, и без этого кекста система работает без проблем* |
+| Lilu | [acidanthera](https://github.com/acidanthera/Lilu) | The foundation of foundations |
+| VirtualSMC | [acidanthera](https://github.com/acidanthera/VirtualSMC) | SMC emulation |
+| AppleIGC | [dr0pmead](https://github.com/dr0pmead/AppleIGC) | For the Intel I225-V LAN/Ethernet network card. There is also [AppleIGC.kext by @SongXiaoXi](https://github.com/SongXiaoXi/AppleIGC), but at least the latest v1.9 doesn't work with AppleVTD enabled |
+| CPUFriend | [acidanthera](https://github.com/acidanthera/CPUFriend) | + custom [CPUFriendDataProvider.kext](https://i.applelife.ru/2021/04/487863_CPUFriendDataProvider.kext.zip) by [@Vandroiy](https://applelife.ru/threads/frequencyvectors-cpufriend.1869656/page-15#post-937613) so the processor can boost up to the advertised 5.3 GHz under load. Without these 2 kexts, CPU frequency doesn't go above 4 GHz according to IntelPowerGadget |
+| CpuTopologyRebuild | [b00t0x](https://github.com/b00t0x/CpuTopologyRebuild) | For properly passing CPU core topology to the system |
+| CpuTscSync | [acidanthera](https://github.com/acidanthera/CpuTscSync) | For synchronizing Time Stamp Counters (TSC) between Intel CPU cores in macOS. *Although, it seems the system works fine without this kext too* |
+| FeatureUnlock | [acidanthera](https://github.com/acidanthera/FeatureUnlock) | For unlocking Apple ecosystem features that are officially locked on older Mac models and many Hackintosh configurations. Although, since I don't have iOS devices and a modern SMBIOS is set in the system, I probably don't need this kext |
+| NVMeFix | [acidanthera](https://github.com/acidanthera/NVMeFix) | For fixing power management and improving compatibility of third-party NVMe SSDs in macOS. *Although, it seems the system works fine without this kext too* |
+| RestrictEvents | [acidanthera](https://github.com/acidanthera/RestrictEvents) | For blocking macOS system notifications and processes that cause errors on non-standard hardware, as well as spoofing CPU info and receiving updates |
+| USBPorts | [corpnewt](https://github.com/corpnewt/USBMap) | Individually generated kext that describes the exact map of 15 USB ports I selected when configuring this specific motherboard for macOS and disables all other USB ports in macOS. In principle, the system boots with [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll) too, but sleep works incorrectly with it. Initially I tried creating a 15-USB map using the [USBToolBox utility by @laobamac](https://github.com/laobamac/USBToolBox), but for some reason that utility showed strange behavior on this computer and, when plugging a flash drive into one of the USB 3.0 ports, showed that the flash drive was connected to the same USB 2.0 port the keyboard was connected to. So I gave up on USBToolBox and first booted macOS with [USBInjectAll.kext](https://github.com/kaoskinkae/USBInjectAll) until I configured the 15-USB-port map using [USBMap](https://github.com/corpnewt/USBMap) inside a running macOS |
+| XHCI-unsupported | [kaoskinkae](https://github.com/kaoskinkae/USBInjectAll) | Makes the standard macOS USB driver (AppleUSBXHCIPCI) recognize USB 3.0 controllers that lack native support from Apple |
+| iBridged | [Carnations-Botanica](https://github.com/Carnations-Botanica/iBridged) | For restoring standard [macOS OTA ("over-the-air") updates](https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/S_System_Updates/OTA_Updates.md) on Hackintoshes using SMBIOS profiles from Macs with the Apple T2 security chip. [On macOS 14.4+](https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/W_Workarounds/macOS14.4.md), before installing or updating macOS, for the new macOS version to install, you need to set [SecureBootModel to Disabled](https://github.com/perez987/Apple-Secure-Boot-and-Vault-with-OpenCore) in the config, and then after installing the update or new macOS version — set SecureBootModel back to Default in the config. iBridged.kext solves this exact issue, and with it you don't have to touch SecureBootModel when updating/installing macOS |
+| WhateverGreen | [Carnations-Botanica](https://github.com/Carnations-Botanica/WhateverGreen) | For proper initialization, stable operation, and fixing graphics artifacts on GPUs (AMD, Intel, NVIDIA) in macOS. *Although, it seems the system works fine without this kext too*. I use a slightly modified version of this kext because the original kext from acidanthera doesn't work (macOS fails to boot) paired with the iBridged kext. There are no compiled versions or an issues tab in that WhateverGreen repository, so I compiled this kext myself and published it [in the issues section of the iBridged repository](https://github.com/Carnations-Botanica/iBridged/issues/5) |
+| ForbiddenItlwm | [retropineaple](https://github.com/retropineaple/ForbiddenItlwm) | For WiFi with the Intel AX211 module on macOS 14, 15, 26. There are alternative kexts for this WiFi module — [Eric-AirportItlwm by @Ersiter](https://github.com/Ersiter/Eric-AirportItlwm) or [AirportItlwm-Tahoe by @kgp-macPro](https://github.com/kgp-macPro/AirportItlwm-Tahoe) or [itlwm by @laobamac](https://github.com/laobamac/itlwm) or [itlwm by @OpenIntelWireless](https://github.com/OpenIntelWireless/itlwm) (though v2.4.0 kexts by @OpenIntelWireless work up to macOS 14 max). I use ForbiddenItlwm.kext only because the project's repository has kexts for AirDrop along with the project's kexts |
+| IntelBluetoothFirmware | [lshbluesky](https://github.com/lshbluesky/IntelBluetoothFirmware) | For loading firmware into Intel Bluetooth modules at macOS startup, without which the wireless adapter physically cannot turn on. The original version is in the [OpenIntelWireless](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) repository, but the kext hasn't been updated there for a long time and, if I remember correctly, in my tests it didn't work on macOS 15 and macOS 26, so I use the kext by @lshbluesky |
+| BlueToolFixup | [acidanthera](https://github.com/acidanthera/BrcmPatchRAM) | For third-party Bluetooth modules (Broadcom, Intel, Cypress, etc.) on macOS 12 Monterey and newer |
+| BTLEAdvFixup | [retropineaple](https://github.com/retropineaple/ForbiddenItlwm) | For fixing Bluetooth Low Energy (BLE) advertisements and Apple ecosystem features (AirDrop, Continuity, Handoff) on third-party wireless adapters |
+| SMCProcessor | [acidanthera](https://github.com/acidanthera/VirtualSMC) | CPU sensor information. *Although, it seems the system works fine without this kext too* |
+| SMCSuperIO | [acidanthera](https://github.com/acidanthera/VirtualSMC) | Hardware sensor information. *Although, it seems the system works fine without this kext too* |
+| SMCRadeonSensors | [chefkiss/AppleHax](https://git.chefkiss.dev/AppleHax/SMCRadeonSensors) | GPU sensor information. *Although, it seems the system works fine without this kext too* |
 
-- графическое ускорение видеокарты у меня работает и без WhateverGreen.kext, но в качестве эксперимента я пробовал использовать [NootRX.kext](https://github.com/ChefKissInc/NootRX) но с ним у меня macOS не запускается
-- если не нужна работа AirDrop, то вместо кекстов ля работы Bluetooth из репозитория [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) можно использовать [IntelBTUnified от @laguillo](https://github.com/laguillo/IntelBTUnified) или [IntelBTUnified от @macintelk](https://github.com/macintelk/IntelBTUnified)
-- для работы Bluetooth еще необходимо добавить в конфиг 2 "параметра" - bluetoothExternalDongleFailed и bluetoothInternalControllerInfo с данными из нулей, но в репозиториях с кекстами для Bluetooth про это, почему-то ничего не сказано
-- потенциально [IntelHybridCores.kext](https://github.com/rodgod-rr/IntelHybridCores) может решить какие-то проблемы работы macOS (или создать новые проблемы) с процессорами с необычной топологией ядер. Я попробовал этот кекст и не заметил каких-то изменений. Наверное это актуально на мобильных системах, чтобы более грамотно использовать заряд аккумулятора и я вернулся на использование CpuTopologyRebuild.kext
+- graphics acceleration on my GPU works even without WhateverGreen.kext, though as an experiment I tried using [NootRX.kext](https://github.com/ChefKissInc/NootRX), and with it macOS wouldn't boot for me
+- if you don't need AirDrop, instead of the Bluetooth kexts from the [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) repository you can use [IntelBTUnified by @laguillo](https://github.com/laguillo/IntelBTUnified) or [IntelBTUnified by @macintelk](https://github.com/macintelk/IntelBTUnified)
+- for Bluetooth to work, you also need to add 2 "parameters" to the config — bluetoothExternalDongleFailed and bluetoothInternalControllerInfo with data made of zeros, though the repositories with Bluetooth kexts don't mention this for some reason
+- potentially [IntelHybridCores.kext](https://github.com/rodgod-rr/IntelHybridCores) might solve some macOS issues (or create new ones) with processors that have an unusual core topology. I tried this kext and didn't notice any changes. It's probably relevant on mobile systems to use battery charge more efficiently, so I went back to using CpuTopologyRebuild.kext
 
-## 🛠️ Какие SSDT использовались
+## 🛠️ Which SSDTs were used
 
-| Название | Разработчик + ссылка | Примечания |
+| Name | Developer + Link | Notes |
 | - | - | - |
-| SSDT-PLUG-ALT | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-PLUG-DRTNIA.aml) | Для включения нативного управления питанием процессора (XCPM) на современных платформах Intel (12-го поколения Alder Lake, 13-го Raptor Lake, 14-го и новее), где ядра в ACPI материнской платы объявлены как обычные устройства (Device), а не как процессорные объекты (Processor) |
-| SSDT-EC-USBX-DESKTOP | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-EC-USBX-DESKTOP.aml) | Для корректной загрузки macOS Catalina (10.15) и новее за счет создания фейкового встроенного контроллера (Embedded Controller), а также для правильного управления питанием и током USB-портов |
-| SSDT-AWAC | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-AWAC.aml) | Для отключения новых системных часов AWAC и принудительного включения классических часов реального времени (RTC), без которых macOS не может загрузиться и зависает на раннем этапе запуска |
-| SSDT-RHUB | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-RHUB.aml) | Для принудительного сброса и переинициализации корневых USB-хабов (Root Hub) материнской платы в macOS, чтобы система смогла заново обнаружить все физические USB-порты |
-| SSDT-SBUS-MCHC | Сгенерировал в [SSDTTime](https://github.com/corpnewt/ssdttime) | Для корректной инициализации контроллера системной шины управления (SMBus) и контроллера памяти (MCHC) в macOS. Подробнее информация об этом [от @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/01_Adding_missing_Devices_and_enabling_Features/System_Management_Bus_and_Memory_Controller_(SSDT-SBUS-MCHC)/README.md) и [от dortania](https://dortania.github.io/Getting-Started-With-ACPI/Universal/smbus-methods/manual.html#edits-to-the-sample-ssdt). *Хотя, вроде бы, и без этого SSDT система работает без проблем* |
-| SSDT-HPET | Сгенерировал в [SSDTTime](https://github.com/corpnewt/ssdttime) | Для исправления конфликтов прерываний (IRQ) и принудительного включения высокоточного таймера событий (HPET) в macOS, от которого зависит работа встроенного звука, USB-портов и системных шин. *Хотя, вроде бы, и без этого SSDT система работает без проблем* |
-| SSDT-DMAR | вручную по [шаблону от @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/00_ACPI/ACPI_Dropping_Tables) | (в связке с блокировкой штатной таблицы DMAR) нужно для исправления работы технологии Intel VT-d (IOMMU) в macOS, чтобы завести сетевые контроллеры Intel, Thunderbolt и устранить паники ядра при включенной виртуализации ввода-вывода. Подробнее информация об этом [от @Stick-Study](https://github.com/Stick-Study/Universal-EFI-for-Intel-Hybrid-Architecture/wiki/AppleVTD_English#fixing-the-dmar-table) или [от olarila](https://olarila.com/topic/39728-how-to-extract-and-edit-dmar-table-on-hackintosh/) или [от elitemacx86](https://elitemacx86.com/threads/how-to-fix-dmar-table-on-macos-memory-mapping.964/) |
-| SSDT-DMAC | вручную по [шаблону от @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/01_Adding_missing_Devices_and_enabling_Features/DMA_Controller_(SSDT-DMAC)) | Для добавления в ACPI описания классического контроллера прямого доступа к памяти (DMAC, идентификатор PNP0200) на шину LPCB, чтобы приблизить структуру устройств системы к настоящим компьютерам Mac. *Хотя, вроде бы, и без этого SSDT система работает без проблем* |
-| SSDT-VEGA | вручную по [шаблону от @perez987](https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore) | Для корректной инициализации видеокарты, вывода звука по HDMI/DisplayPort и управления энергопотреблением (PowerPlay) в macOS. Мне это помогло исправить проблему, когда macOS иногда запускалась с черным экраном (как-будто выключенным). Эту проблему можно исправить также с помощью SSDT-BRG0 из того же репозитория с инструкцией |
+| SSDT-PLUG-ALT | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-PLUG-DRTNIA.aml) | For enabling native CPU power management (XCPM) on modern Intel platforms (12th-gen Alder Lake, 13th-gen Raptor Lake, 14th-gen and newer), where cores in the motherboard's ACPI are declared as regular devices (Device) rather than processor objects (Processor) |
+| SSDT-EC-USBX-DESKTOP | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-EC-USBX-DESKTOP.aml) | For proper booting of macOS Catalina (10.15) and newer by creating a fake Embedded Controller, as well as for proper power and current management of USB ports |
+| SSDT-AWAC | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-AWAC.aml) | For disabling the new AWAC system clock and forcing the classic Real-Time Clock (RTC), without which macOS cannot boot and hangs early during startup |
+| SSDT-RHUB | [dortania](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-RHUB.aml) | For forcing a reset and re-initialization of the motherboard's USB Root Hubs in macOS so the system can re-detect all physical USB ports |
+| SSDT-SBUS-MCHC | Generated in [SSDTTime](https://github.com/corpnewt/ssdttime) | For proper initialization of the System Management Bus controller (SMBus) and memory controller (MCHC) in macOS. More details about this [from @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/01_Adding_missing_Devices_and_enabling_Features/System_Management_Bus_and_Memory_Controller_(SSDT-SBUS-MCHC)/README.md) and [from dortania](https://dortania.github.io/Getting-Started-With-ACPI/Universal/smbus-methods/manual.html#edits-to-the-sample-ssdt). *Although, it seems the system works fine without this SSDT too* |
+| SSDT-HPET | Generated in [SSDTTime](https://github.com/corpnewt/ssdttime) | For fixing interrupt conflicts (IRQ) and forcing the High Precision Event Timer (HPET) in macOS, on which built-in audio, USB ports, and system buses depend. *Although, it seems the system works fine without this SSDT too* |
+| SSDT-DMAR | manually using the [template by @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/00_ACPI/ACPI_Dropping_Tables) | (paired with blocking the stock DMAR table) needed to fix Intel VT-d (IOMMU) in macOS in order to get Intel network controllers and Thunderbolt working and eliminate kernel panics with I/O virtualization enabled. More details about this [from @Stick-Study](https://github.com/Stick-Study/Universal-EFI-for-Intel-Hybrid-Architecture/wiki/AppleVTD_English#fixing-the-dmar-table) or [from olarila](https://olarila.com/topic/39728-how-to-extract-and-edit-dmar-table-on-hackintosh/) or [from elitemacx86](https://elitemacx86.com/threads/how-to-fix-dmar-table-on-macos-memory-mapping.964/) |
+| SSDT-DMAC | manually using the [template by @5T33Z0](https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/01_Adding_missing_Devices_and_enabling_Features/DMA_Controller_(SSDT-DMAC)) | For adding a description of the classic Direct Memory Access Controller (DMAC, ID PNP0200) on the LPCB bus to ACPI to bring the system's device structure closer to real Macs. *Although, it seems the system works fine without this SSDT too* |
+| SSDT-VEGA | manually using the [template by @perez987](https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore) | For proper GPU initialization, HDMI/DisplayPort audio output, and power management (PowerPlay) in macOS. This helped me fix an issue where macOS would sometimes boot to a black screen (as if turned off). This issue can also be fixed with SSDT-BRG0 from the same repository with instructions |
 
-## ⚙️ Настройки BIOS/UEFI
+## ⚙️ BIOS/UEFI Settings
 
-По сравнению с стандартными настройками BIOS/UEFI я внес в него такие изменения:
+Compared to default BIOS/UEFI settings, I made the following changes:
 - Fast Boot: Disabled
 - CFG Lock: Disabled
 - Re-Size BAT Support: Enabled
 - Short Duration Power Limit: 250
 - Long Duration Power Limit: 180
-- XMP Profile: тот, что дает 6000 MHz
+- XMP Profile: the one that gives 6000 MHz
 
-Остальные настройки я не трогал и многие параметры в нем и так уже включены (например Hyper Threading, STAT Mode: AHCI, EHCI/XHCI Hand-off и прочее).
+I didn't touch the rest of the settings, and many options are already enabled by default (for example, Hyper Threading, SATA Mode: AHCI, EHCI/XHCI Hand-off, etc.).
 
-## 📊 Результаты тестирования в бенчмарках
+## 📊 Benchmark test results
 
-В [отдельном файле](./benchmarks_RU.md)
+In a [separate file](./benchmarks.md)
 
-## Настройки конфига
+## Config settings
 
-В [отдельном файле](./efi_config_RU.md)
+In a [separate file](./efi_config.md)
 
-## Что я делал
+## What I did
 
-В [отдельном файле](./what_I_did_RU.md)
+In a [separate file](./what_I_did.md)
 
-## С чего начать вам
+## Where to start for you
 
-### Если у вас точно такие-же комплектующие как у меня
+### If you have the exact same hardware as mine
 
-Если у вас точно такие-же комплектующие как у меня, то, наверное, вам достаточно будет полностью использовать мою папку EFI со всеми моими настройками.
+If you have the exact same hardware as mine, then you probably just need to use my entire EFI folder with all my settings.
 
-А также в BIOS/UEFI отключить Secure Boot, либо включить квирк `DisableSecurityPolicy`.
+And in BIOS/UEFI, disable Secure Boot or enable the `DisableSecurityPolicy` quirk.
 
-Единственное, что, возможно, вам понадобится изменить:
-- USBPorts.kext - возможно вам понадобитя создать карту USB под вашу конфигурацию/задачи
-- SSDT-DMAC.aml - поправить путь под вашу конфигурацию
-- SSDT-DMAR.aml - поправить путь под вашу конфигурацию
-- SSDT-HPET.aml - поправить путь под вашу конфигурацию
-- SSDT-USB-Reset.aml - поправить путь под вашу конфигурацию
-- SSDT-SBUS-MCHC.aml - поправить путь под вашу конфигурацию
-- SSDT-USBW.aml - поправить путь под вашу конфигурацию
-- SSDT-VEGA.aml - поправить путь под вашу конфигурацию
+The only things you might need to change:
+- USBPorts.kext — you may need to create a USB map for your configuration/tasks
+- SSDT-DMAC.aml — adjust the path for your configuration
+- SSDT-DMAR.aml — adjust the path for your configuration
+- SSDT-HPET.aml — adjust the path for your configuration
+- SSDT-USB-Reset.aml — adjust the path for your configuration
+- SSDT-SBUS-MCHC.aml — adjust the path for your configuration
+- SSDT-USBW.aml — adjust the path for your configuration
+- SSDT-VEGA.aml — adjust the path for your configuration
 
-### Если у вас другие комплектующие
+### If you have different hardware
 
-Нет однозначного пути настройки хакинтош. Сейчас с развитием нейросетей чуть ли не каждую неделю появляется/обновляется какой-либо новый кекст или драйвер, которые решают какую-то проблему и те кексты, которые сейчас используются в моей сборке могут быть устаревшими к тому моменту как вы читаете этот текст.
+There is no single path to configuring a Hackintosh. Nowadays, with the development of neural networks, almost every week a new kext or driver appears/updates that solves some issue, and the kexts currently used in my build might be outdated by the time you read this text.
 
-Если вам не сильно важен идеальный результат - начните с создания EFI под ваше железо с использования утилиты [OpCore-Simplify](https://github.com/lzhoang2801/OpCore-Simplify).
+If you don't care too much about an ideal result — start by creating an EFI for your hardware using the [OpCore-Simplify](https://github.com/lzhoang2801/OpCore-Simplify) utility.
 
-Если вы хотите осознавать каждый шаг настройки хакинтош, который вы делаете, то выделите неделю времени на познание темы хакинтош, затем начните с прочтение файла ["Что я делал"](what_I_did_RU.md), а после его прочтения - читайте информацию на всех ссылках, которые есть на той странице. Сверху вниз.
+If you want to understand every Hackintosh configuration step you take, dedicate a week to learning about the Hackintosh topic, then start by reading the ["What I Did"](what_I_did_RU.md) file, and after reading it — read the information at all the links on that page. From top to bottom.
 
-## А также...
+## Also...
 
-- в macOS 14 Sonoma и более старых версий macOS - Wifi с помощью [AirportItlwm.kext](https://github.com/OpenIntelWireless/itlwm) будет работать без [OCLP](https://github.com/dortania/OpenCore-Legacy-Patcher/), но время идет и скоро эта версия macOS не будет считаться современной, поэтому я решил поставить macOS 15, т.к. она новее и есть уже стабильные версии
-- отсутствие AirDrop не проблема, вместо него можно использовать [LocalSend](https://localsend.org/) или [Blip](https://blip.net/) или аналоги
-- у меня нет и не было iOS устройств - работа iMassage и FaceTime для меня не имеет никакого значения, я ими не пользуюсь
+- on macOS 14 Sonoma and older versions of macOS — WiFi with [AirportItlwm.kext](https://github.com/OpenIntelWireless/itlwm) will work without [OCLP](https://github.com/dortania/OpenCore-Legacy-Patcher/), but time moves on and soon that version of macOS won't be considered modern, so I decided to install macOS 15 since it's newer and already has stable versions
+- the lack of AirDrop isn't a problem; instead of it you can use [LocalSend](https://localsend.org/) or [Blip](https://blip.net/) or similar apps
+- I haven't had any iOS devices — iMessage and FaceTime don't matter to me at all, I don't use them
 
-## Благодарности
+## Credits
 
-Благодарности стоит адресовать абсолютно всем, кто причастен к становлению темы хакинтош, чьи инструкции я читал и чьи кексты, драйвера и прочие файлы я скачивал. Подробно и немного беспорядочно об этом можно узнать в файле с [черновыми заметками](./draft_notes.txt)
+Thanks should go to everyone involved in the development of the Hackintosh scene whose guides I read and whose kexts, drivers, and other files I downloaded. You can read about this in detail and a bit chaotically in the [draft notes](./draft_notes.txt) file
