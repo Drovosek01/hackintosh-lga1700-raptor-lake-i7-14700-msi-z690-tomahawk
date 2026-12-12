@@ -203,7 +203,7 @@ There is no single path to configuring a Hackintosh. Nowadays, with the developm
 
 If you don't care too much about an ideal result — start by creating an EFI for your hardware using the [OpCore-Simplify](https://github.com/lzhoang2801/OpCore-Simplify) utility.
 
-If you want to understand every Hackintosh configuration step you take, dedicate a week to learning about the Hackintosh topic, then start by reading the ["What I Did"](what_I_did_RU.md) file, and after reading it — read the information at all the links on that page. From top to bottom.
+If you want to understand every Hackintosh configuration step you take, dedicate a week to learning about the Hackintosh topic, then start by reading the ["What I Did"](what_I_did.md) file, and after reading it — read the information at all the links on that page. From top to bottom.
 
 ## Also...
 
