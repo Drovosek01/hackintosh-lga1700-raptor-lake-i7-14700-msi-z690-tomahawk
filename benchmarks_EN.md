@@ -1,6 +1,6 @@
 # Benchmarks
 
-Язык: [Русский](./benchmarks_RU.md) | English
+Language: [Русский](./benchmarks_RU.md) | English
 
 - [Benchmarks](#benchmarks)
   - [Foreword](#foreword)
