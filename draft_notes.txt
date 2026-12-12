@@ -486,8 +486,10 @@ https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/I
 
 2. Включение AppleVTD
 
-Во многих руководствах часто встречается информация, что Apple начиная с macOS Monterey (вероятно именно с v12.3) в очередной раз переработала некоторые внутренности системы и теперь необходимо уделять внимание тому, что работает с
+Я заметил, что во многих руководствах часто встречается информация, что Apple начиная с macOS Monterey (вероятно именно с v12.3) в очередной раз переработала некоторые внутренности системы и теперь необходимо уделять внимание тому, что работает с
 AppleVTD и DriverKit
+
+Я не один такого мнения и некоторые люди пишут, что Apple сделала упор на использование AppleVTD еще начиная с macOS 11 Big Sur - https://github.com/dortania/bugtracker/issues/347
 
 Device Type	Requirement
 Motherboard	Supports Intel VT-d
@@ -518,6 +520,7 @@ https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/01_Adding_missi
 https://elitemacx86.com/threads/how-to-fix-dmar-table-on-macos-memory-mapping.964/
 https://rutube.ru/video/911d7ad2ac4cd7050033e27e4384f173/
 https://olarila.com/topic/39728-how-to-extract-and-edit-dmar-table-on-hackintosh/
+https://dortania.github.io/Getting-Started-With-ACPI/Universal/dmar.html
 
 
 -----
@@ -562,8 +565,8 @@ https://www.youtube.com/watch?v=WyD2R7dltLo
 
 4. Исправление переодических запусков/просыпаний с черным экраном
 
-macOS периодически запускается с черным экраном
-Иногда помогает перезагрузка или несколько перезагрузок, а иногда это не помогает и система продолжает запускаться с черным экраном
+При первоначальной настройке хакинтош я заметил, что macOS периодически запускается с черным экраном.
+Иногда помогает перезагрузка или несколько перезагрузок, а иногда это не помогает и система продолжает запускаться с черным экраном.
 
 На форуме applelife нашел похожий случай и там человек писал, что решил проблему использованием SSDT-BRG0
 https://applelife.ru/threads/ustanovka-macos-sequoia-15-na-intel-pc.2979264/page-149#post-1062331
@@ -579,7 +582,7 @@ https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore
 
 1. (плохой способ) Прописать в DeviceProperties и на каждый порт назначить фреймбуфер Henbury
 https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore#amd-rx-6600-on-ventura-with-macpro-or-imacpro-smbios
-Это плохой способ, потому что с ним падают показатели производительности в GeekBench
+Это плохой способ, потому что с ним падают показатели производительности в GeekBench, судя по информации в описании этого способа
 
 2. (хороший способ) сделать SSDT-BRG0 поправив в нем пути под свою видеокарту
 https://github.com/TylerLyczak/Unsupported-6900XT-Hackintosh-Fix
@@ -594,6 +597,7 @@ https://www.tonymacx86.com/threads/guide-macos-13-ventura-on-z390-aorus-elite-wi
 https://github.com/perez987/macOS-12-13-on-Z390-with-OpenCore
 https://www.tonymacx86.com/threads/guide-macos-13-ventura-on-z390-aorus-elite-with-rx-6600-and-opencore-0-8-6.322865/post-2346227
 
+Я остановился именно на этом способе
 
 -----
 
@@ -654,7 +658,7 @@ https://dzen.ru/video/watch/60c52bb8e6b3e769d4d33712
 Может быть и тут в каких-то момент под капотом macOS, сама операционка для MacPro7,1 имеет какие-то оптимизации по сравнению с iMacPro1,1...
 Но это лишь моя гипотеза.
 
-хакинтош с SMBIOS MacPro7,1 macOS выставляет максимальную частоту процессора - 4,2 ГГц, хотя в характеристиках i7-14700 заявлено 5,4 ГГц (при турбобусте)
+В хакинтош с SMBIOS MacPro7,1 macOS выставляет максимальную частоту процессора - 4,2 ГГц, хотя в характеристиках i7-14700 заявлено 5,4 ГГц (при турбобусте)
 https://www.techpowerup.com/cpu-specs/core-i7-14700.c3442
 Как не меняя SMBIOS изменить потолок частоты для процессора в macOS?
 https://applelife.ru/threads/voprosy.2979513/page-5#post-1072404
@@ -676,7 +680,7 @@ https://applelife.ru/threads/frequencyvectors-cpufriend.1869656/page-15#post-937
 > Ну и SSDT-PLUG обязательно должна быть включена.
 https://i.applelife.ru/2021/04/487863_CPUFriendDataProvider.kext.zip
 
-2. Сгенерировать с помощью ResourceConverter.sh
+2. Сгенерировать CPUFriendDataProvider.kext с помощью ResourceConverter.sh
 https://applelife.ru/threads/voprosy.2979513/page-5#post-1072440
 У проекта CPUFriend есть утилита ResourceConverter.sh - https://github.com/acidanthera/CPUFriend/blob/master/Tools/ResourceConverter.sh
 И документация по ней в общей инструкции по CPUFriend - https://github.com/acidanthera/CPUFriend/blob/master/Instructions.md
@@ -700,8 +704,8 @@ https://i.applelife.ru/2025/12/510079_CPUFriendDataProvider_from_board-id_iMacPr
 https://github.com/USBToolBox/tool
 и также пробовал чуть более новую версию
 https://github.com/laobamac/USBToolBox
-но там всплыла проблема - 2 USB порта на системнике отображались в 1 USB 2.0 порте в схеме утилиты.
-Один из этих портов был USB 2.0 с клавиатурой Cougar Vantar, а другой порт с флешкой
+но там всплыла проблема - 2 USB порта на системном блоке отображались в 1 USB 2.0 порте в схеме утилиты.
+Один из этих портов был USB 2.0 с клавиатурой Cougar Vantar, а другой порт с тестовой флешкой USB 3.0 с помощью которой я проверял порты и составлял карту USB.
 
 Поэтому лучше сначала запустить macOS c кекстом USBInjectAll.kext
 https://github.com/kaoskinkae/USBInjectAll
@@ -724,7 +728,7 @@ https://forum.amd-osx.com/threads/amd-usb-port-custom-mapping-mini-guide.1473/po
 - обязательно внутренним портам в материнке задать тип Internal, иначе от них macOS будет просыпаться в рандомные моменты
 
 Также при маппинге с помощью https://github.com/corpnewt/USBMap я обнаружил, что в 2х портах USB 3.0 (синие сзади материнке) при подключении флешки с поддержкой USB 3.0 в USBMap отображалось, что флешка вставлена в порты USB 2.0 со скоростью 480 МБит/с
-Наверное что-то не так с материнкой или системой, не знаю почему так было. С дургими портами все определялось нормально.
+Наверное что-то не так с материнкой или системой, не знаю почему так было. С другими портами все определялось нормально.
 
 Также для правильной работы питания по USB нужен SSDT-USBX.aml, который утилита USBMap генерирует при генерации конфига, либо можно его взять на dortania
 https://dortania.github.io/OpenCore-Post-Install/usb/misc/power.html
@@ -739,16 +743,16 @@ https://dortania.github.io/OpenCore-Post-Install/usb/misc/power.html
 log show | grep "Wake reason"
 были указаны пробуждения по причине
 Wake reason: RTC XDCI USBW (User)
-начал как гуглить слова "wake rtc" и "wake xdci", так и искать их здесь на форуме и нашел упоминание моей проблемы
+Я начал как гуглить слова "wake rtc" и "wake xdci", так и искать их здесь на форуме и нашел упоминание моей проблемы
 https://applelife.ru/goto/post?id=999735#post-999735
 > Включите патч от пробуждения по RTC
 
 и пост от vit9696
 https://applelife.ru/goto/post?id=845803#post-845803
-По поводу просыпания от SU Wake RTC на 10.15 ночью каждые 5-15 минут, как на хаках, так и на маках. Я с этим относительно долго провозился, но пока не нашёл ничего лучше, чем просто отключить возможность просыпаться от RTC для всей операционной системы.
-Патч присутствует в примере конфигурации OpenCore - https://github.com/acidanthera/OpenCorePkg/blob/5b673aa/Docs/Sample.plist#L405-L432
-Надо найти нормальное решение этой проблемы, конечно, и зарепортить её в Apple, так что если у кого есть настоящик, можно собрать логи и создать radar. Но пока так. @Andrey1970, добавь в шапку, пожалуйста.
-Историческая справка:
+> По поводу просыпания от SU Wake RTC на 10.15 ночью каждые 5-15 минут, как на хаках, так и на маках. Я с этим относительно долго провозился, но пока не нашёл ничего лучше, чем просто отключить возможность просыпаться от RTC для всей операционной системы.
+> Патч присутствует в примере конфигурации OpenCore - https://github.com/acidanthera/OpenCorePkg/blob/5b673aa/Docs/Sample.plist#L405-L432
+> Надо найти нормальное решение этой проблемы, конечно, и зарепортить её в Apple, так что если у кого есть настоящик, можно собрать логи и создать radar. Но пока так. @Andrey1970, добавь в шапку, пожалуйста.
+> Историческая справка:
 — https://applelife.ru/posts/842483
 — https://applelife.ru/posts/842528
 — https://applelife.ru/posts/842541
@@ -770,10 +774,10 @@ https://applelife.ru/goto/post?id=845803#post-845803
     <string>pci14e4,43a0</string>
    </dict>
 
-Это нужно чтобы замаскировать мой беспроводной сетевой модуль Intel AX211 под BCM4360, чтобы OCLP подумал, что у меня старый Mac и предложил интегрировать рут-патчи.
+Это нужно было, чтобы замаскировать мой беспроводной сетевой модуль Intel AX211 под BCM4360, чтобы OCLP подумал, что у меня старый Mac и предложил интегрировать рут-патчи.
 Например в этой инструкции - https://github.com/sap24601/Native-Wifi-for-Hackintoshes-with-Intel-Wireless-cards-on-macOS-sequoia
 
-Если закомментировать или удалить этот пункт в DeviceProperties - Intel Power Gadget запускается без проблем.
+Если закомментировать или удалить этот пункт из DeviceProperties - Intel Power Gadget запускается без проблем.
 Я писал об этом тут - https://applelife.ru/threads/voprosy.2979513/page-4#post-1072355
 
 Сейчас для работы модуля Intel AX211 (Wifi + Bluetooth) достаточно использовать кексты
@@ -965,6 +969,7 @@ SSDT-USBW
 SSDT-DMAR
     https://github.com/5T33Z0/OC-Little-Translated/tree/main/Content/00_ACPI/ACPI_Dropping_Tables#example-2-replacing-the-dmar-table-by-a-modified-one
     https://github.com/Stick-Study/Universal-EFI-for-Intel-Hybrid-Architecture/wiki/AppleVTD_English
+    https://dortania.github.io/Getting-Started-With-ACPI/Universal/dmar.html
 
 SSDT-DMAC
     https://github.com/Stick-Study/Universal-EFI-for-Intel-Hybrid-Architecture/wiki/AppleVTD_English
